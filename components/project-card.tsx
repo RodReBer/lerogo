@@ -147,7 +147,7 @@ export function ProjectCardWithButton({ project }: ProjectCardProps) {
               Ver proyecto
             </Button>
           </Link>
-          <Button onClick={openBudgetModal} className="flex-1 bg-primary hover:bg-primary/90">
+          <Button onClick={openBudgetModal} className="flex-1 bg-primary hover:bg-primary/90 text-white">
             Presupuesto
           </Button>
         </div>

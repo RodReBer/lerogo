@@ -1,0 +1,35 @@
+# Configuración para Hostinger
+
+# Permitir acceso a archivos PHP en la carpeta api
+<FilesMatch "\.(php)$">
+    Allow from all
+</FilesMatch>
+
+# Headers de seguridad
+<IfModule mod_headers.c>
+    # CORS Headers
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "POST, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type"
+</IfModule>
+
+# Proteger el archivo de configuración
+<Files "config.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Reglas de reescritura para Next.js estático
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # No reescribir archivos PHP
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteCond %{REQUEST_FILENAME} \.php$
+    RewriteRule ^ - [L]
+    
+    # Manejar rutas de Next.js
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.html [L]
+</IfModule>

@@ -77,7 +77,7 @@ export default function InstagramFeed() {
 
       <div className="mt-6 text-center">
         <Link
-          href="https://instagram.com/lerogo"
+          href="https://www.instagram.com/lerogosrl"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center text-primary hover:text-primary/50 font-medium"

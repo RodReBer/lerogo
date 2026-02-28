@@ -7,7 +7,7 @@ export default function InstagramButton() {
   return (
     <div className="fixed bottom-24 right-6 z-50">
       <a
-        href="https://www.instagram.com/lerogo.srl/"
+        href="https://www.instagram.com/lerogosrl"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Síguenos en Instagram"

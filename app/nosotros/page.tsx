@@ -1,153 +1,358 @@
 "use client"
 
+import { useEffect, useRef } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { Users, Award, Clock, PenToolIcon as Tool } from "lucide-react"
+import { Users, Target, ArrowRight, Handshake, Award, Shield, Sparkles } from "lucide-react"
+import { gsap } from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
 
 import { Button } from "@/components/ui/button"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
-import TestimonialSlider from "@/components/testimonial-slider"
 import WhatsAppButton from "@/components/whatsapp-button"
 import InstagramButton from "@/components/instagram-button"
-import { PageHero } from "@/components/page-hero"
+import { useBudgetModal } from "@/contexts/budget-modal-context"
+
+gsap.registerPlugin(ScrollTrigger)
 
 export default function AboutPage() {
+  const { openBudgetModal } = useBudgetModal()
+  const timelineRef = useRef<HTMLDivElement>(null)
+  const missionRef = useRef<HTMLDivElement>(null)
+  const visionRef = useRef<HTMLDivElement>(null)
+  const valuesRef = useRef<HTMLDivElement>(null)
+  const circlesRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Timeline cards - Aparecen escalonadas con efecto
+      if (timelineRef.current) {
+        const cards = timelineRef.current.querySelectorAll('.timeline-card')
+        cards.forEach((card, index) => {
+          gsap.from(card, {
+            opacity: 0,
+            y: 100,
+            rotation: index % 2 === 0 ? -5 : 5,
+            scrollTrigger: {
+              trigger: card,
+              start: "top 85%",
+              end: "top 50%",
+              scrub: 1,
+            }
+          })
+        })
+      }
+
+      // Círculos de fondo - Rotación continua
+      if (circlesRef.current) {
+        const circles = circlesRef.current.querySelectorAll('.circle-bg')
+        circles.forEach((circle, index) => {
+          gsap.to(circle, {
+            rotation: 360,
+            duration: 20 + (index * 10),
+            repeat: -1,
+            ease: "none",
+          })
+        })
+      }
+
+      // Misión - Scale y fade
+      if (missionRef.current) {
+        gsap.from(missionRef.current, {
+          scale: 0.9,
+          opacity: 0,
+          scrollTrigger: {
+            trigger: missionRef.current,
+            start: "top 80%",
+            end: "top 40%",
+            scrub: 1,
+          }
+        })
+      }
+
+      // Visión - Scale y fade
+      if (visionRef.current) {
+        gsap.from(visionRef.current, {
+          scale: 0.9,
+          opacity: 0,
+          scrollTrigger: {
+            trigger: visionRef.current,
+            start: "top 80%",
+            end: "top 40%",
+            scrub: 1,
+          }
+        })
+      }
+
+      // Valores - Los items se elevan al hacer scroll
+      if (valuesRef.current) {
+        const items = valuesRef.current.querySelectorAll('.value-card')
+        items.forEach((item) => {
+          gsap.from(item, {
+            y: 80,
+            opacity: 0,
+            scrollTrigger: {
+              trigger: item,
+              start: "top 90%",
+              end: "top 60%",
+              scrub: 1,
+            }
+          })
+        })
+      }
+    })
+
+    return () => ctx.revert()
+  }, [])
+
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
       <main className="flex-1">
-        {/* Hero Section */}
-        <PageHero 
-          title="Sobre Nosotros"
-          subtitle="Más de 30 años construyendo espacios únicos con calidad, innovación y compromiso"
-          image="/placeholder.svg?height=800&width=1920"
-        />
 
-        {/* About Section */}
-        <section className="py-20 bg-white">
-          <div className="container mx-auto px-4">
-            <div className="grid gap-16 lg:grid-cols-2 items-center">
-              <div>
-                <h2 className="text-4xl font-bold mb-6">Sobre nosotros</h2>
-                <div className="space-y-6 text-lg text-gray-600 leading-relaxed">
-                  <p>
-                    Con más de tres décadas de experiencia, seguimos creciendo, innovando y construyendo el futuro. Creamos espacios y muebles personalizados, diseñados para reflejar la identidad de cada cliente, con tecnología, calidad y compromiso sustentable. En Lerogo, lo que imaginás, lo hacemos realidad.
-                  </p>
+        {/* Hero Asimétrico */}
+        <section className="relative bg-gradient-to-br from-white via-primary/5 to-white overflow-hidden">
+          <div className="container mx-auto px-4 py-20 md:py-32">
+            <div className="grid lg:grid-cols-12 gap-12 items-center">
+
+              {/* Texto - 7 columnas */}
+              <div className="lg:col-span-7">
+                <div className="inline-flex items-center gap-2 mb-6">
+                  <div className="w-12 h-px bg-primary"></div>
+                  <span className="text-primary font-medium">Desde 1994</span>
                 </div>
-              </div>
-              <div className="relative h-[400px] lg:h-[500px] overflow-hidden rounded-2xl shadow-2xl">
-                <Image
-                  src="/placeholder.svg?height=600&width=800"
-                  alt="Equipo de Lerogo"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-            </div>
 
-            <div className="mt-20">
-              <h2 className="text-4xl font-bold mb-8">Nuestra Historia</h2>
-              <div className="space-y-6 text-lg text-gray-600 leading-relaxed max-w-5xl">
-                <p className="font-semibold text-2xl text-gray-900">Tres décadas construyendo sueños, con las manos y el corazón.</p>
-                <p>
-                  Hace treinta años, Leonardo regresó de un viaje con una idea que lo marcaría para siempre: crear espacios que unieran diseño, funcionalidad y calidez humana. Aquel impulso lo llevó a fundar su propio taller de carpintería, donde comenzó a dar forma a los primeros proyectos de lo que hoy conocemos como Lerogo.
-                </p>
-                <p>
-                  Con esfuerzo, dedicación y una mirada siempre innovadora, Leonardo convirtió ese sueño personal en una empresa familiar que creció junto a él y su entorno, incorporando nuevas áreas como la construcción, la remodelación y el diseño de interiores. Su visión se expandió, pero el espíritu artesanal y el compromiso con la calidad se mantuvieron intactos.
-                </p>
-                <p>
-                  En Lerogo trabajamos con maquinaria de primer nivel, materiales cuidadosamente seleccionados y un equipo profesional que comparte la misma pasión: dar vida a las ideas de nuestros clientes. Ya sea un mueble, una habitación o una casa entera, cada proyecto es la oportunidad de cumplir un sueño y hacerlo perdurar en el tiempo.
-                </p>
-                <p>
-                  A lo largo de estas décadas, grandes marcas y familias de todo el país nos han elegido para construir, diseñar y transformar sus espacios. Hemos trabajado en todos los departamentos del Uruguay, porque creemos en un país que se construye desde la confianza, la dedicación y el amor por lo bien hecho.
-                </p>
-                <p>
-                  Hoy, Lerogo sigue creciendo, fiel a su origen y su propósito: transformar la inspiración en realidad, construyendo calidad, diseño y futuro, desde Uruguay hacia todo el país.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+                <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-secondary mb-6 leading-[1.1]">
+                  Construimos
+                  <br />
+                  con <span className="text-primary italic">pasión</span>
+                </h1>
 
-        {/* Mission and Vision Section */}
-        <section className="bg-gray-50 py-20">
-          <div className="container mx-auto px-4">
-            <div className="grid gap-12 lg:grid-cols-2">
-              <div className="rounded-2xl bg-white p-10 shadow-xl hover:shadow-2xl transition-shadow">
-                <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
-                  <Award className="h-8 w-8 text-primary" />
-                </div>
-                <h2 className="text-4xl font-bold mb-6">Misión</h2>
-                <p className="text-xl font-semibold text-gray-900 mb-6">
-                  Diseñar, construir y crear espacios que reflejen a cada persona.
+                <p className="text-xl text-gray-600 mb-8 max-w-xl leading-relaxed">
+                  Lo que empezó como un pequeño taller de carpintería
+                  se transformó en algo mucho más grande: una forma de vida.
                 </p>
-                <div className="space-y-4 text-gray-600 leading-relaxed">
-                  <p>
-                    En Lerogo, creemos que cada proyecto cuenta una historia. Nuestra misión es hacer realidad lo que nuestros clientes imaginan, a través de soluciones 100 % personalizadas, que combinan diseño, tecnología y respeto por el entorno.
-                  </p>
-                  <p>
-                    Nos dedicamos a crear muebles, espacios y construcciones sostenibles, utilizando materiales de calidad y sistemas constructivos eficientes y responsables con el medioambiente. Desde el primer boceto hasta el último detalle, trabajamos con precisión, compromiso y pasión, integrando la mirada del cliente en cada decisión.
-                  </p>
-                  <p>
-                    Más que fabricar o construir, en Lerogo ayudamos a las personas a habitar lo que sueñan, uniendo funcionalidad, estética y conciencia ambiental en cada proyecto.
-                  </p>
+
+                <div className="flex flex-wrap gap-4">
+                  <Button
+                    size="lg"
+                    className="bg-secondary hover:bg-secondary/90 text-white px-8 py-6 text-base"
+                    onClick={openBudgetModal}
+                  >
+                    Hablemos de tu proyecto
+                  </Button>
+                  <Link href="/proyectos">
+                    <Button
+                      size="lg"
+                      variant="outline"
+                      className="border-2 border-secondary text-secondary hover:bg-secondary hover:text-white px-8 py-6 text-base"
+                    >
+                      Ver nuestro trabajo
+                    </Button>
+                  </Link>
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-white p-10 shadow-xl hover:shadow-2xl transition-shadow">
-                <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
-                  <Users className="h-8 w-8 text-primary" />
-                </div>
-                <h2 className="text-4xl font-bold mb-6">Visión</h2>
-                <p className="text-xl font-semibold text-gray-900 mb-6">
-                  Ser referentes en construcción y diseño sustentable, con tecnología y alcance nacional.
-                </p>
-                <div className="space-y-4 text-gray-600 leading-relaxed">
-                  <p>
-                    En Lerogo soñamos con un futuro donde la construcción y el diseño sean más humanos, eficientes y sostenibles. Queremos seguir liderando la evolución hacia espacios inteligentes y ecológicos, impulsando la tecnología, el diseño a medida y la calidad artesanal como pilares de una nueva forma de construir.
-                  </p>
-                  <p>
-                    Buscamos inspirar a nuestros clientes y al sector, demostrando que es posible crear con responsabilidad y emoción, con procesos que cuiden tanto a las personas como al planeta.
-                  </p>
-                  <p>
-                    Nuestra visión es clara: seguir construyendo futuro, sin perder nuestras raíces.
-                  </p>
+              {/* Elemento gráfico tipográfico - 5 columnas */}
+              <div className="lg:col-span-5 h-full min-h-[500px]">
+                <div className="relative h-full w-full bg-secondary rounded-3xl p-10 md:p-14 overflow-hidden shadow-2xl flex flex-col justify-center items-center text-center group transition-all duration-500 hover:shadow-primary/20 hover:scale-[1.02]">
+                  {/* Patrón de fondo */}
+                  <div
+                    className="absolute inset-0 opacity-10"
+                    style={{
+                      backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)',
+                      backgroundSize: '30px 30px'
+                    }}
+                  ></div>
+
+                  {/* Círculos decorativos estáticos */}
+                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] h-[280px] border border-white/10 rounded-full"></div>
+                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] border border-white/5 rounded-full"></div>
+
+                  <div className="relative z-10 flex flex-col items-center">
+                    <span className="inline-block text-white font-bold tracking-[0.2em] uppercase text-sm mb-4">
+                      Trayectoria
+                    </span>
+
+                    <div className="relative mb-2">
+                      <h2 className="text-[120px] md:text-[150px] font-bold text-white leading-none tracking-tighter">
+                        30
+                      </h2>
+                      <span className="absolute -right-6 top-8 text-4xl md:text-5xl text-primary font-bold">+</span>
+                    </div>
+
+                    <div className="text-2xl md:text-3xl font-light text-white/90 mb-8 border-t border-white/20 pt-6 mt-2 w-full max-w-[240px]">
+                      Años de <span className="font-semibold text-primary">Excelencia</span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-12 w-full border-t border-white/10 pt-8">
+                      <div>
+                        <div className="text-4xl font-bold text-white mb-1">100%</div>
+                        <div className="text-xs uppercase tracking-wider text-white/60">Calidad</div>
+                      </div>
+                      <div>
+                        <div className="text-4xl font-bold text-white mb-1">100%</div>
+                        <div className="text-xs uppercase tracking-wider text-white/60">Compromiso</div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
+
             </div>
           </div>
         </section>
 
-        {/* Testimonials */}
-        <section className="bg-gray-50 py-16">
-          <div className="container mx-auto px-4">
-            <div className="text-center">
-              <h2 className="text-3xl font-bold">Lo que dicen nuestros clientes</h2>
-              <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
-                La satisfacción de nuestros clientes es nuestro mejor aval
+        {/* Timeline Diagonal Visual */}
+        <section ref={timelineRef} className="py-20 md:py-32 bg-secondary relative overflow-hidden">
+          {/* Línea diagonal de fondo */}
+          <div className="absolute inset-0 opacity-10">
+            <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <line x1="0" y1="0" x2="100" y2="100" stroke="white" strokeWidth="0.5" />
+              <line x1="20" y1="0" x2="100" y2="80" stroke="white" strokeWidth="0.5" />
+            </svg>
+          </div>
+
+          <div className="container mx-auto px-4 relative z-10">
+            <div className="max-w-3xl mb-16">
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+                La historia detrás
+              </h2>
+              <p className="text-xl text-white/70">
+                Cada proyecto que hacemos tiene algo de todos estos años
               </p>
             </div>
 
-            <div className="mt-12">
-              <TestimonialSlider />
+            {/* Timeline items - layout creativo */}
+            <div className="grid md:grid-cols-2 gap-8 max-w-5xl">
+              {[
+                { year: "1994", title: "El comienzo", desc: "Un garage, herramientas básicas y muchas ganas de hacer muebles" },
+                { year: "2000", title: "Creciendo", desc: "Los clientes empezaron a pedir más: ampliaciones, reformas completas" },
+                { year: "2010", title: "Profesionalizándonos", desc: "Invertimos en maquinaria y capacitación. Queremos hacer las cosas mejor" },
+                { year: "2024", title: "Hoy", desc: "Seguimos siendo los mismos, pero con más experiencia y mejores herramientas" },
+              ].map((item, index) => (
+                <div
+                  key={item.year}
+                  className={`timeline-card ${index % 2 === 1 ? "md:mt-16" : ""}`}
+                >
+                  <div className="group relative bg-white rounded-2xl p-8 shadow-md hover:shadow-xl transition-all duration-300 border-l-4 border-primary">
+                    <div className="absolute -top-4 -left-4 w-12 h-12 bg-primary text-white rounded-xl flex items-center justify-center font-bold shadow-lg">
+                      {index + 1}
+                    </div>
+                    <div className="text-sm text-primary font-bold mb-2">{item.year}</div>
+                    <h3 className="text-2xl font-bold text-secondary mb-3">{item.title}</h3>
+                    <p className="text-gray-600 leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* CTA Section */}
-        <section className="bg-primary py-16">
-          <div className="container mx-auto px-4 text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              ¿Listo para comenzar tu proyecto?
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-lg text-white/80">
-              Contáctanos hoy mismo para una consulta gratuita y presupuesto personalizado
-            </p>
-            <div className="mt-8">
-              <Link href="/contacto">
-                <Button className="bg-white text-primary hover:bg-gray-100">Contactar ahora</Button>
-              </Link>
+        {/* Misión y Visión - Layout circular */}
+        <section className="py-20 md:py-32 bg-white relative">
+          <div ref={circlesRef} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -z-0">
+            {/* Círculos decorativos de fondo */}
+            <div className="circle-bg absolute w-[800px] h-[800px] border border-primary/10 rounded-full" style={{ left: '-400px', top: '-400px' }} />
+            <div className="circle-bg absolute w-[600px] h-[600px] border border-primary/5 rounded-full" style={{ left: '-300px', top: '-300px' }} />
+          </div>
+
+          <div className="container mx-auto px-4">
+            <div className="relative z-10 max-w-6xl mx-auto">
+              <div className="text-center mb-16">
+                <h2 className="text-4xl md:text-5xl font-bold text-secondary mb-4">
+                  Qué nos mueve
+                </h2>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-12">
+                {/* Misión */}
+                <div ref={missionRef}>
+                  <div className="relative">
+                    <div className="absolute -top-4 -left-4 w-16 h-16 bg-secondary/10 rounded-full -z-10" />
+                    <div className="bg-gradient-to-br from-secondary to-secondary/90 rounded-3xl p-10 shadow-xl relative overflow-hidden">
+                      {/* Patrón decorativo */}
+                      <div className="absolute top-0 right-0 w-32 h-32 opacity-10">
+                        <Target className="w-full h-full text-white" />
+                      </div>
+
+                      <div className="relative z-10">
+                        <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center mb-6">
+                          <Target className="w-6 h-6 text-white" />
+                        </div>
+                        <h3 className="text-2xl font-bold text-white mb-4">Misión</h3>
+                        <p className="text-white/90 text-lg leading-relaxed">
+                          Crear espacios únicos que cuenten la historia de quien los habita.
+                          No hacemos proyectos genéricos, hacemos tu proyecto.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Visión */}
+                <div ref={visionRef}>
+                  <div className="relative">
+                    <div className="absolute -bottom-4 -right-4 w-16 h-16 bg-primary/10 rounded-full -z-10" />
+                    <div className="bg-gradient-to-br from-primary to-primary/90 rounded-3xl p-10 shadow-xl relative overflow-hidden">
+                      {/* Patrón decorativo */}
+                      <div className="absolute bottom-0 left-0 w-32 h-32 opacity-10">
+                        <Users className="w-full h-full text-white" />
+                      </div>
+
+                      <div className="relative z-10">
+                        <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mb-6">
+                          <Users className="w-6 h-6 text-white" />
+                        </div>
+                        <h3 className="text-2xl font-bold text-white mb-4">Visión</h3>
+                        <p className="text-white/90 text-lg leading-relaxed">
+                          Queremos ser parte de la construcción del futuro: sustentable,
+                          consciente y hermosa. Sin perder el oficio artesanal.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Valores - Grid moderno */}
+        <section ref={valuesRef} className="py-20 md:py-32 bg-gradient-to-br from-primary/5 via-white to-primary/10">
+          <div className="container mx-auto px-4">
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <h2 className="text-4xl md:text-5xl font-bold text-secondary mb-4">
+                Nuestros principios
+              </h2>
+              <p className="text-gray-600 text-lg">
+                Lo que nunca cambia, sin importar cuánto crezcamos
+              </p>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+              {[
+                { title: "Palabra", icon: Handshake, desc: "Si decimos algo, lo cumplimos", color: "from-primary to-primary/60" },
+                { title: "Calidad", icon: Award, desc: "No hay atajos en lo importante", color: "from-primary to-primary/60" },
+                { title: "Honestidad", icon: Shield, desc: "Te decimos las cosas como son", color: "from-primary to-primary/60" },
+                { title: "Pasión", icon: Sparkles, desc: "Amamos lo que hacemos", color: "from-primary to-primary/60" },
+              ].map((item, index) => (
+                <div key={item.title} className="value-card">
+                  <div className="group bg-white rounded-2xl p-8 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 relative overflow-hidden h-full border-2 border-transparent hover:border-primary/20">
+                    {/* Borde colorido superior */}
+                    <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${item.color}`} />
+
+                    <div className="relative z-10 text-center">
+                      <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center mx-auto mb-4 shadow-lg`}>
+                        <item.icon className="w-8 h-8 text-white" />
+                      </div>
+                      <h3 className="text-xl font-bold text-secondary mb-2">{item.title}</h3>
+                      <p className="text-gray-600">{item.desc}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>

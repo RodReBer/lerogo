@@ -19,6 +19,9 @@ yarn-error.log*
 # env files
 .env*
 
+# Mailgun credentials (PHP files with API keys)
+public/api/config.php
+
 # vercel
 .vercel
 

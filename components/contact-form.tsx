@@ -30,27 +30,39 @@ export default function ContactForm() {
     e.preventDefault()
     setIsSubmitting(true)
 
-    // Simulamos el envío del formulario
-    await new Promise((resolve) => setTimeout(resolve, 1500))
-
-    // Aquí iría la lógica real para enviar el formulario a un backend
-    console.log("Formulario enviado:", formData)
-
-    setIsSubmitting(false)
-    setIsSuccess(true)
-
-    // Resetear el estado de éxito después de 5 segundos
-    setTimeout(() => {
-      setIsSuccess(false)
-      setFormData({
-        firstName: "",
-        lastName: "",
-        email: "",
-        phone: "",
-        subject: "",
-        message: "",
+    try {
+      const response = await fetch('/api/send-contact.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
       })
-    }, 5000)
+
+      if (!response.ok) {
+        throw new Error('Error al enviar el formulario')
+      }
+
+      setIsSubmitting(false)
+      setIsSuccess(true)
+
+      // Resetear el estado de éxito después de 5 segundos
+      setTimeout(() => {
+        setIsSuccess(false)
+        setFormData({
+          firstName: "",
+          lastName: "",
+          email: "",
+          phone: "",
+          subject: "",
+          message: "",
+        })
+      }, 5000)
+    } catch (error) {
+      console.error('Error:', error)
+      setIsSubmitting(false)
+      alert('Hubo un error al enviar el mensaje. Por favor, intentá nuevamente.')
+    }
   }
 
   return (
