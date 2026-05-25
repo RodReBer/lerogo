@@ -87,6 +87,7 @@ export function AnimatedCounter({
 interface StatCardProps {
     value: number
     label: string
+    description?: string
     prefix?: string
     suffix?: string
     icon?: React.ReactNode
@@ -94,26 +95,19 @@ interface StatCardProps {
 }
 
 /**
- * Card de estadística con contador animado y diseño premium.
+ * Estadística con contador animado — estilo editorial, sin box.
  */
 export function StatCard({
     value,
     label,
+    description,
     prefix = "",
     suffix = "",
-    icon,
     delay = 0,
 }: StatCardProps) {
     return (
-        <div
-            className="text-center p-8 rounded-2xl transition-all duration-700 ease-out"
-        >
-            {icon && (
-                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-white/10 text-white">
-                    {icon}
-                </div>
-            )}
-            <div className="text-5xl md:text-6xl font-bold text-white mb-3 tracking-tight">
+        <div className="py-8 px-6">
+            <div className="text-6xl md:text-7xl font-bold text-white tracking-tight leading-none">
                 <AnimatedCounter
                     end={value}
                     prefix={prefix}
@@ -121,7 +115,12 @@ export function StatCard({
                     duration={2500}
                 />
             </div>
-            <div className="text-lg text-white/80 font-medium">{label}</div>
+            <div className="mt-4 pt-4 border-t border-white/20">
+                <div className="text-base font-semibold text-white">{label}</div>
+                {description && (
+                    <div className="text-sm text-white/55 mt-1 leading-snug">{description}</div>
+                )}
+            </div>
         </div>
     )
 }

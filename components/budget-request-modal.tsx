@@ -14,6 +14,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog"
 import { Check, Loader2, Send, Hammer, Phone } from "lucide-react"
+import { submitJsonForm } from "@/lib/forms"
 
 interface BudgetRequestModalProps {
   isOpen: boolean
@@ -54,17 +55,7 @@ export default function BudgetRequestModal({ isOpen, onClose }: BudgetRequestMod
     setIsSubmitting(true)
 
     try {
-      const response = await fetch('/api/send-budget.php', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      })
-
-      if (!response.ok) {
-        throw new Error('Error al enviar el formulario')
-      }
+      await submitJsonForm("send-budget.php", formData)
 
       setIsSubmitting(false)
       setIsSuccess(true)
@@ -81,15 +72,14 @@ export default function BudgetRequestModal({ isOpen, onClose }: BudgetRequestMod
         onClose()
       }, 3000)
     } catch (error) {
-      console.error('Error:', error)
       setIsSubmitting(false)
-      alert('Hubo un error al enviar la solicitud. Por favor, intentá nuevamente.')
+      alert(error instanceof Error ? error.message : "Hubo un error al enviar la solicitud. Por favor, intenta nuevamente.")
     }
   }
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[600px] p-0 overflow-hidden bg-white rounded-2xl gap-0">
+      <DialogContent className="sm:max-w-[600px] p-0 overflow-hidden bg-white  gap-0">
         {/* Header */}
         <div className="bg-secondary p-8 relative overflow-hidden">
           <div className="absolute inset-0 opacity-10">
@@ -99,7 +89,7 @@ export default function BudgetRequestModal({ isOpen, onClose }: BudgetRequestMod
           </div>
           <DialogHeader className="relative z-10">
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+              <div className="w-12 h-12  bg-primary/20 flex items-center justify-center">
                 <Hammer className="h-6 w-6 text-primary" />
               </div>
               <DialogTitle className="text-2xl font-bold text-white">
@@ -114,7 +104,7 @@ export default function BudgetRequestModal({ isOpen, onClose }: BudgetRequestMod
 
         {isSuccess ? (
           <div className="p-12 text-center">
-            <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
+            <div className="w-20 h-20  bg-primary/10 flex items-center justify-center mx-auto mb-6">
               <Check className="h-10 w-10 text-primary" />
             </div>
             <h3 className="text-2xl font-bold text-secondary mb-3">¡Solicitud enviada!</h3>
@@ -180,7 +170,7 @@ export default function BudgetRequestModal({ isOpen, onClose }: BudgetRequestMod
                   name="projectType"
                   value={formData.projectType}
                   onChange={handleChange}
-                  className="w-full h-11 rounded-md border border-gray-200 px-3 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-full h-11  border border-gray-200 px-3 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                   required
                 >
                   <option value="">Seleccionar...</option>

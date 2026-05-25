@@ -1,26 +1,17 @@
 "use client"
 
-import Link from "next/link"
 import Image from "next/image"
-import { Instagram, MapPin, Phone, Mail, Clock, ArrowRight, Heart } from "lucide-react"
+import Link from "next/link"
+import { Instagram, Mail, MapPin, Phone } from "lucide-react"
+
 import { Button } from "@/components/ui/button"
 import { useBudgetModal } from "@/contexts/budget-modal-context"
+import { services } from "@/data/services"
 
-const services = [
-  { name: "Carpintería", href: "/servicios/carpinteria" },
-  { name: "Construcción", href: "/servicios/construccion" },
-  { name: "Muebles", href: "/servicios/muebles" },
-  { name: "Placares", href: "/servicios/placares" },
-  { name: "Cortes a Medida", href: "/servicios/cortes-a-medida" },
-  { name: "Laminado ABS", href: "/servicios/laminado-abs" },
-  { name: "Steel Framing", href: "/servicios/steel-framing" },
-  { name: "Wood Framing", href: "/servicios/wood-framing" },
-]
-
-const company = [
-  { name: "Sobre Nosotros", href: "/nosotros" },
+const companyLinks = [
   { name: "Proyectos", href: "/proyectos" },
-  { name: "Trabaja con Nosotros", href: "/trabaja-con-nosotros" },
+  { name: "Nosotros", href: "/nosotros" },
+  { name: "Trabajá con nosotros", href: "/trabaja-con-nosotros" },
   { name: "Contacto", href: "/contacto" },
 ]
 
@@ -28,180 +19,105 @@ export default function Footer() {
   const { openBudgetModal } = useBudgetModal()
 
   return (
-    <footer className="bg-secondary">
-      {/* CTA Section */}
+    <footer className="bg-secondary text-white">
       <div className="border-b border-white/10">
-        <div className="container mx-auto px-4 py-16">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-primary to-primary/80 p-8 lg:p-12">
-            {/* Background Pattern */}
-            <div className="absolute inset-0 opacity-10">
-              <div className="absolute inset-0" style={{
-                backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-              }} />
-            </div>
-
-            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-              <div>
-                <h2 className="text-3xl lg:text-4xl font-bold text-white mb-2">
-                  ¿Tenés un proyecto en mente?
-                </h2>
-                <p className="text-white/80 text-lg">
-                  Contáctanos y hagamos realidad tu idea. Presupuestos sin compromiso.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-4">
-                <Button
-                  size="lg"
-                  className="bg-white hover:bg-white/90 text-primary font-semibold px-8"
-                  onClick={openBudgetModal}
-                >
-                  Solicitar Presupuesto
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-                <Button
-                  size="lg"
-                  className="bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold"
-                  asChild
-                >
-                  <a href="https://wa.me/59895741610" target="_blank" rel="noopener noreferrer">
-                    WhatsApp
-                  </a>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Footer */}
-      <div className="container mx-auto px-4 py-16">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
-          {/* Brand Column */}
-          <div className="lg:col-span-4">
-            <Link href="/" className="inline-block">
-              <Image
-                src="/logo.avif"
-                alt="Logo Lerogo"
-                width={140}
-                height={56}
-                className="h-14 w-auto brightness-0 invert"
-              />
-            </Link>
-            <p className="mt-6 text-gray-400 leading-relaxed">
-              Más de 30 años construyendo espacios únicos. Carpintería, construcción
-              y muebles a medida con tecnología de última generación.
+        <div className="container mx-auto grid gap-8 px-4 py-12 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div>
+            <p className="section-kicker text-white">Cotización</p>
+            <h2 className="mt-3 text-3xl font-semibold md:text-4xl">Hablemos de tu obra o mueble a medida</h2>
+            <p className="mt-3 max-w-2xl text-white/60">
+              Contanos medidas, zona, plazos y materiales. Te respondemos con una orientación clara para avanzar.
             </p>
-
-            {/* Social */}
-            <div className="mt-8 flex gap-4">
-              <a
-                href="https://www.instagram.com/lerogosrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-12 h-12 rounded-xl bg-white/5 hover:bg-primary flex items-center justify-center text-gray-400 hover:text-white transition-all duration-300 group"
-              >
-                <Instagram className="h-5 w-5 group-hover:scale-110 transition-transform" />
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Button className="bg-primary text-white hover:bg-primary/90" onClick={openBudgetModal}>
+              Solicitar presupuesto
+            </Button>
+            <Button asChild variant="outline" className="border-white/25 bg-transparent text-white hover:bg-white hover:text-secondary">
+              <a href="https://wa.me/59895741610" target="_blank" rel="noopener noreferrer">
+                WhatsApp
               </a>
-            </div>
-          </div>
-
-          {/* Services Column */}
-          <div className="lg:col-span-3">
-            <h3 className="text-white font-semibold text-lg mb-6">Servicios</h3>
-            <ul className="space-y-3">
-              {services.map((service) => (
-                <li key={service.name}>
-                  <Link
-                    href={service.href}
-                    className="text-gray-400 hover:text-primary transition-colors flex items-center gap-2 group"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-gray-600 group-hover:bg-primary transition-colors" />
-                    {service.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Company Column */}
-          <div className="lg:col-span-2">
-            <h3 className="text-white font-semibold text-lg mb-6">Empresa</h3>
-            <ul className="space-y-3">
-              {company.map((item) => (
-                <li key={item.name}>
-                  <Link
-                    href={item.href}
-                    className="text-gray-400 hover:text-primary transition-colors flex items-center gap-2 group"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-gray-600 group-hover:bg-primary transition-colors" />
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact Column */}
-          <div className="lg:col-span-3">
-            <h3 className="text-white font-semibold text-lg mb-6">Contacto</h3>
-            <ul className="space-y-4">
-              <li>
-                <a
-                  href="https://maps.google.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-start gap-3 text-gray-400 hover:text-white transition-colors group"
-                >
-                  <MapPin className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                  <span>Montevideo, Uruguay</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="tel:+59895741610"
-                  className="flex items-center gap-3 text-gray-400 hover:text-white transition-colors"
-                >
-                  <Phone className="h-5 w-5 text-primary flex-shrink-0" />
-                  <span>+598 95 741 610</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="mailto:administracion@lerogosrl.com"
-                  className="flex items-center gap-3 text-gray-400 hover:text-white transition-colors"
-                >
-                  <Mail className="h-5 w-5 text-primary flex-shrink-0" />
-                  <span>administracion@lerogosrl.com</span>
-                </a>
-              </li>
-              <li className="flex items-start gap-3 text-gray-400">
-                <Clock className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                <div>
-                  <p>Lun - Vie: 8:00 - 18:00</p>
-                  <p>Sábados: 9:00 - 13:00</p>
-                </div>
-              </li>
-            </ul>
+            </Button>
           </div>
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-white/10">
-        <div className="container mx-auto px-4 py-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-gray-500 text-sm flex items-center gap-1">
-              © {new Date().getFullYear()} Lerogo. Hecho por Rodrigo Rey en Uruguay
-            </p>
-            <div className="flex gap-6">
-              <Link href="/terminos" className="text-gray-500 hover:text-white text-sm transition-colors">
-                Términos
-              </Link>
-              <Link href="/privacidad" className="text-gray-500 hover:text-white text-sm transition-colors">
-                Privacidad
-              </Link>
+      <div className="container mx-auto grid gap-10 px-4 py-14 md:grid-cols-2 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <Link href="/" className="inline-flex items-center gap-3">
+            <Image src="/logo.avif" alt="Lerogo SRL" width={54} height={54} className="h-12 w-12 brightness-0 invert" />
+            <div>
+              <span className="block text-sm font-semibold tracking-[0.18em]">LEROGO SRL</span>
+              <span className="text-xs text-white/45">Montevideo, Uruguay</span>
             </div>
-          </div>
+          </Link>
+          <p className="mt-6 max-w-sm leading-relaxed text-white/55">
+            Más de 30 años combinando carpintería, obra y soluciones a medida para hogares, comercios y proyectos profesionales.
+          </p>
+          <a
+            href="https://www.instagram.com/lerogosrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex h-10 w-10 items-center justify-center border border-white/15 text-white/65 transition hover:border-primary hover:text-white"
+            aria-label="Instagram"
+          >
+            <Instagram className="h-5 w-5" />
+          </a>
+        </div>
+
+        <div className="lg:col-span-3">
+          <h3 className="font-semibold">Servicios</h3>
+          <ul className="mt-5 space-y-2">
+            {services.slice(0, 7).map(service => (
+              <li key={service.slug}>
+                <Link href={`/servicios/${service.slug}`} className="text-sm text-white/55 transition hover:text-white">
+                  {service.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="lg:col-span-2">
+          <h3 className="font-semibold">Empresa</h3>
+          <ul className="mt-5 space-y-2">
+            {companyLinks.map(item => (
+              <li key={item.href}>
+                <Link href={item.href} className="text-sm text-white/55 transition hover:text-white">
+                  {item.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="lg:col-span-3">
+          <h3 className="font-semibold">Contacto</h3>
+          <ul className="mt-5 space-y-4 text-sm text-white/60">
+            <li className="flex gap-3">
+              <MapPin className="mt-0.5 h-4 w-4 flex-none text-primary-light" />
+              <span>Vigía 5194, esquina Carlos A. López, Montevideo</span>
+            </li>
+            <li>
+              <a href="tel:+59895741610" className="flex gap-3 transition hover:text-white">
+                <Phone className="h-4 w-4 flex-none text-primary-light" />
+                <span>+598 95 741 610</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:administracion@lerogosrl.com" className="flex gap-3 transition hover:text-white">
+                <Mail className="h-4 w-4 flex-none text-primary-light" />
+                <span>administracion@lerogosrl.com</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="container mx-auto flex flex-col gap-2 px-4 py-5 text-xs text-white/40 md:flex-row md:items-center md:justify-between">
+          <p>© {new Date().getFullYear()} Lerogo SRL. Todos los derechos reservados.</p>
+          <p>Hecho en Uruguay por Rodrigo Rey.</p>
         </div>
       </div>
     </footer>

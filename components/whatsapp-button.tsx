@@ -12,7 +12,7 @@ export default function WhatsAppButton() {
         rel="noopener noreferrer"
         aria-label="Contáctanos por WhatsApp"
       >
-        <Button size="icon" className="h-14 w-14 rounded-full bg-green-500 shadow-lg hover:bg-green-600">
+        <Button size="icon" className="h-14 w-14  bg-green-500 shadow-lg hover:bg-green-600">
           <MessageSquare className="h-7 w-7 text-white" />
         </Button>
       </a>

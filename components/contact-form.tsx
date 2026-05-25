@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Send, Loader2, Check } from "lucide-react"
+import { submitJsonForm } from "@/lib/forms"
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -31,17 +32,7 @@ export default function ContactForm() {
     setIsSubmitting(true)
 
     try {
-      const response = await fetch('/api/send-contact.php', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      })
-
-      if (!response.ok) {
-        throw new Error('Error al enviar el formulario')
-      }
+      await submitJsonForm("send-contact.php", formData)
 
       setIsSubmitting(false)
       setIsSuccess(true)
@@ -59,18 +50,17 @@ export default function ContactForm() {
         })
       }, 5000)
     } catch (error) {
-      console.error('Error:', error)
       setIsSubmitting(false)
-      alert('Hubo un error al enviar el mensaje. Por favor, intentá nuevamente.')
+      alert(error instanceof Error ? error.message : "Hubo un error al enviar el mensaje. Por favor, intenta nuevamente.")
     }
   }
 
   return (
-    <div className="mt-8 overflow-hidden rounded-lg bg-white shadow-lg">
-      <div className="px-6 py-8 sm:p-10">
+    <div>
+      <div>
         {isSuccess ? (
           <div className="flex flex-col items-center justify-center py-6 text-center">
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary-light/20">
+            <div className="mb-4 flex h-16 w-16 items-center justify-center  bg-primary-light/20">
               <Check className="h-8 w-8 text-primary" />
             </div>
             <h3 className="mb-2 text-xl font-bold">¡Mensaje enviado!</h3>
@@ -140,7 +130,7 @@ export default function ContactForm() {
                   value={formData.phone}
                   onChange={handleChange}
                   className="focus:border-primary focus:ring-primary transition-all px-4 py-3"
-                  placeholder="+123 456 7890"
+                  placeholder="095 000 000"
                   required
                 />
               </div>

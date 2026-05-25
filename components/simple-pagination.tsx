@@ -24,7 +24,7 @@ export function SimplePagination({ currentPage, totalPages, onPageChange, classN
         size="icon"
         onClick={() => onPageChange(Math.max(1, currentPage - 1))}
         disabled={currentPage === 1}
-        className="h-8 w-8 rounded-full p-0"
+        className="h-8 w-8  p-0"
       >
         <ChevronLeft className="h-4 w-4" />
         <span className="sr-only">Anterior</span>
@@ -36,7 +36,7 @@ export function SimplePagination({ currentPage, totalPages, onPageChange, classN
           variant={currentPage === page ? "default" : "outline"}
           size="icon"
           onClick={() => onPageChange(page)}
-          className={`h-8 w-8 rounded-full p-0 ${
+          className={`h-8 w-8  p-0 ${
             currentPage === page ? "bg-primary hover:bg-primary/90 text-white" : ""
           }`}
         >
@@ -49,7 +49,7 @@ export function SimplePagination({ currentPage, totalPages, onPageChange, classN
         size="icon"
         onClick={() => onPageChange(Math.min(displayTotalPages, currentPage + 1))}
         disabled={currentPage === displayTotalPages}
-        className="h-8 w-8 rounded-full p-0"
+        className="h-8 w-8  p-0"
       >
         <ChevronRight className="h-4 w-4" />
         <span className="sr-only">Siguiente</span>

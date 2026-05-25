@@ -42,7 +42,9 @@ export interface ProjectCategory {
 
 export interface Project {
     id: string
-    categoryIds: string[] // Array of category IDs this project belongs to
+    categoryIds?: string[] // Array of category IDs this project belongs to
+    categoryId?: string // Legacy single-category field used by migrated projects
+    categoryName?: string // Legacy category name used by migrated projects
     name: string
     slug: string
     description?: string
@@ -53,10 +55,39 @@ export interface Project {
     updatedAt: Timestamp
 }
 
+export interface ProjectImage {
+    url: string
+    projectName: string
+    categoryName: string
+}
+
 
 // Collection references
 const categoriesCollection = collection(db, "projectCategories")
 const projectsCollection = collection(db, "projects")
+
+function getProjectCategoryIds(project: Project): string[] {
+    if (Array.isArray(project.categoryIds)) {
+        return project.categoryIds
+    }
+
+    return project.categoryId ? [project.categoryId] : []
+}
+
+function getProjectCategoryName(
+    project: Project,
+    categoryById: Map<string, string>
+): string {
+    if (project.categoryName) {
+        return project.categoryName
+    }
+
+    return (
+        getProjectCategoryIds(project)
+            .map(categoryId => categoryById.get(categoryId))
+            .find(Boolean) || "Proyecto"
+    )
+}
 
 // ============ CATEGORY FUNCTIONS ============
 
@@ -126,16 +157,29 @@ export async function getProjects(): Promise<Project[]> {
 }
 
 export async function getProjectsByCategory(categoryId: string): Promise<Project[]> {
-    // Query projects that have this category in their categoryIds array
-    const q = query(
+    const categoryIdsQuery = query(
         projectsCollection,
         where("categoryIds", "array-contains", categoryId)
     )
-    const snapshot = await getDocs(q)
-    const projects = snapshot.docs.map((doc) => ({
-        id: doc.id,
-        ...doc.data(),
-    })) as Project[]
+    const legacyCategoryQuery = query(
+        projectsCollection,
+        where("categoryId", "==", categoryId)
+    )
+
+    const [categoryIdsSnapshot, legacyCategorySnapshot] = await Promise.all([
+        getDocs(categoryIdsQuery),
+        getDocs(legacyCategoryQuery),
+    ])
+
+    const projectsById = new Map<string, Project>()
+    categoryIdsSnapshot.docs.forEach((doc) => {
+        projectsById.set(doc.id, { id: doc.id, ...doc.data() } as Project)
+    })
+    legacyCategorySnapshot.docs.forEach((doc) => {
+        projectsById.set(doc.id, { id: doc.id, ...doc.data() } as Project)
+    })
+
+    const projects = Array.from(projectsById.values())
     // Sort in memory instead
     return projects.sort((a, b) => a.order - b.order)
 }
@@ -278,16 +322,21 @@ export async function getRandomProjects(limit: number = 6): Promise<Project[]> {
 }
 
 // Get all unique images from all projects (for homepage gallery)
-export async function getAllProjectImages(limit?: number): Promise<{ url: string, projectName: string }[]> {
+export async function getAllProjectImages(limit?: number): Promise<ProjectImage[]> {
     const allProjects = await getProjects()
+    const allCategories = await getCategories()
+    const categoryById = new Map(allCategories.map(category => [category.id, category.name]))
 
-    const images: { url: string, projectName: string }[] = []
+    const images: ProjectImage[] = []
     allProjects.forEach(project => {
-        project.media.forEach(m => {
+        const categoryName = getProjectCategoryName(project, categoryById)
+
+        project.media?.forEach(m => {
             if (m.type === "image") {
                 images.push({
                     url: m.url,
                     projectName: project.name,
+                    categoryName,
                 })
             }
         })

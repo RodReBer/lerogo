@@ -1,22 +1,47 @@
 "use client"
 
-import Link from "next/link"
 import Image from "next/image"
-import { ChevronRight, MapPin, Phone, Mail, Check, ArrowRight, Hammer, CheckCircle2 } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, CheckCircle2, Mail, MapPin, Phone } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import WhatsAppButton from "@/components/whatsapp-button"
-import InstagramButton from "@/components/instagram-button"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
+import WhatsAppButton from "@/components/whatsapp-button"
+import InstagramButton from "@/components/instagram-button"
 import ProjectGallery from "@/components/project-gallery"
-import { PremiumHero } from "@/components/premium-hero"
+import { SiteHero } from "@/components/site-hero"
 import { BentoServices } from "@/components/bento-services"
-import { AnimateOnScroll } from "@/components/animate-on-scroll"
-import { StatCard } from "@/components/animated-counter"
+import { Button } from "@/components/ui/button"
 import { services } from "@/data/services"
 import { useBudgetModal } from "@/contexts/budget-modal-context"
+
+const standards = [
+  "Medición y asesoramiento antes de cotizar",
+  "Fabricación propia y coordinación de obra",
+  "Materiales elegidos según uso, desgaste y mantenimiento",
+  "Comunicación directa durante todo el proceso",
+]
+
+const contacts = [
+  {
+    icon: Phone,
+    label: "Teléfono / WhatsApp",
+    value: "+598 95 741 610",
+    href: "https://wa.me/59895741610",
+  },
+  {
+    icon: Mail,
+    label: "Email",
+    value: "administracion@lerogosrl.com",
+    href: "mailto:administracion@lerogosrl.com",
+  },
+  {
+    icon: MapPin,
+    label: "Taller y oficina",
+    value: "Vigía 5194, Montevideo",
+    href: "https://www.google.com/maps/search/?api=1&query=Vig%C3%ADa%205194%20Montevideo",
+  },
+]
 
 export default function Home() {
   const { openBudgetModal } = useBudgetModal()
@@ -25,259 +50,121 @@ export default function Home() {
     <div className="flex min-h-screen flex-col">
       <Navbar />
       <main className="flex-1">
-        {/* Hero Section Premium */}
-        <PremiumHero
+        <SiteHero
           title="Lerogo"
           subtitle="Carpintería y Construcción"
-          description="Más de 30 años creando espacios únicos. Expertos en carpintería, construcción, muebles a medida y Steel Framing. Calidad y excelencia en cada detalle."
-          primaryButtonText="Ver Proyectos"
+          description="Obra, taller y terminaciones a medida. Carpintería, muebles, placares, cortes, laminado ABS y sistemas Steel/Wood Framing con oficio local."
+          primaryButtonText="Ver proyectos"
           primaryButtonLink="/proyectos"
-          secondaryButtonText="Solicitar Presupuesto"
+          secondaryButtonText="Solicitar presupuesto"
           backgroundImage="/hero.avif"
         />
 
-        {/* Services Section - Bento Grid */}
-        <BentoServices
-          services={services}
-          title="Nuestros Servicios"
-          subtitle="Soluciones integrales en carpintería y construcción para todo tipo de proyectos"
-        />
+        <BentoServices services={services} />
 
-        {/* Featured Projects */}
-        <section className="py-24">
+        <section className="bg-white py-20 md:py-24">
           <div className="container mx-auto px-4">
-            <AnimateOnScroll animation="fade-in-up" className="text-center mb-16">
-              <span className="inline-block px-4 py-2 bg-primary/5 text-primary text-sm font-semibold rounded-full mb-4">
-                Portfolio
-              </span>
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-secondary mb-6">
-                Proyectos Destacados
-              </h2>
-              <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                Cada proyecto es una historia de calidad, dedicación y atención al detalle
-              </p>
-            </AnimateOnScroll>
-
-            <AnimateOnScroll animation="fade-in-up" delay={200}>
-              <ProjectGallery />
-            </AnimateOnScroll>
-
-            <AnimateOnScroll animation="fade-in-up" delay={400} className="mt-16 text-center">
-              <Link href="/proyectos">
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="
-                    group px-8 py-6 text-lg
-                    border-2 border-secondary text-secondary 
-                    hover:bg-secondary hover:text-white 
-                    transition-all duration-300
-                  "
-                >
-                  Ver todos los proyectos
-                  <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-                </Button>
-              </Link>
-            </AnimateOnScroll>
-          </div>
-        </section>
-
-        {/* Why Choose Us - Renovated */}
-        <section className="py-24 overflow-hidden">
-          <div className="container mx-auto px-4">
-            <div className="grid lg:grid-cols-2 gap-16 items-center">
-              {/* Left: Content */}
+            <div className="grid gap-12 lg:grid-cols-[0.9fr_1fr] lg:items-center">
               <div>
-                <AnimateOnScroll animation="fade-in-up">
-                  <span className="inline-block px-4 py-2 bg-primary/5 text-primary text-sm font-semibold rounded-full mb-4">
-                    Por qué elegirnos
-                  </span>
-                </AnimateOnScroll>
-
-                <AnimateOnScroll animation="fade-in-up" delay={100}>
-                  <h2 className="text-4xl md:text-5xl font-bold text-secondary mb-6 leading-tight">
-                    Construimos con <span className="text-gradient-primary" style={{ background: "linear-gradient(135deg, #05503C, #0a7a5c)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>pasión</span> y precisión
-                  </h2>
-                </AnimateOnScroll>
-
-                <AnimateOnScroll animation="fade-in-up" delay={200}>
-                  <p className="text-lg text-gray-600 leading-relaxed mb-10">
-                    Con más de tres décadas de experiencia, nos hemos consolidado como referentes en
-                    construcción y carpintería, ofreciendo soluciones personalizadas que superan expectativas.
-                  </p>
-                </AnimateOnScroll>
-
-                <div className="space-y-4">
-                  {[
-                    "Equipo de profesionales altamente cualificados",
-                    "Materiales de primera calidad",
-                    "Tecnología y maquinaria de última generación",
-                    "Compromiso con plazos y presupuestos",
-                    "Servicio post-venta garantizado",
-                  ].map((item, index) => (
-                    <AnimateOnScroll
-                      key={index}
-                      animation="slide-in-left"
-                      delay={300 + index * 100}
-                    >
-                      <div className="flex items-center gap-4 group">
-                        <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                          <CheckCircle2 className="w-5 h-5 text-primary" />
-                        </div>
-                        <span className="text-lg text-gray-700 font-medium">{item}</span>
-                      </div>
-                    </AnimateOnScroll>
+                <p className="section-kicker">Forma de trabajo</p>
+                <h2 className="section-title mt-4">Oficio, criterio y ejecución clara</h2>
+                <p className="mt-6 text-lg leading-relaxed text-gray-600">
+                  Lerogo no trabaja desde una plantilla. Cada pedido empieza con medidas, uso real
+                  del espacio y una conversación honesta sobre materiales, plazos y terminaciones.
+                </p>
+                <div className="mt-8 space-y-4">
+                  {standards.map(item => (
+                    <div key={item} className="flex gap-3">
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 flex-none text-primary" />
+                      <span className="text-gray-700">{item}</span>
+                    </div>
                   ))}
                 </div>
-
-                <AnimateOnScroll animation="fade-in-up" delay={800} className="mt-10">
-                  <Link href="/nosotros">
-                    <Button
-                      variant="outline"
-                      className="
-                        px-6 py-5 text-base
-                        border-2 border-primary text-primary
-                        hover:bg-primary hover:text-white
-                        transition-all duration-300 group
-                      "
-                    >
-                      Conocer más sobre nosotros
-                      <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-                    </Button>
-                  </Link>
-                </AnimateOnScroll>
+                <div className="mt-10 flex flex-wrap gap-3">
+                  <Button className="bg-primary text-white hover:bg-primary/90" onClick={openBudgetModal}>
+                    Contar mi proyecto
+                  </Button>
+                  <Button asChild variant="outline">
+                    <Link href="/nosotros">
+                      Conocer Lerogo
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                </div>
               </div>
 
-              {/* Right: Image Collage */}
-              <AnimateOnScroll animation="slide-in-right" delay={200} className="relative">
-                <div className="relative">
-                  {/* Main image */}
-                  <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
-                    <Image
-                      src="/contacto.jpeg"
-                      alt="Equipo Lerogo"
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-
-                  {/* Floating card */}
-                  <div className="absolute -bottom-8 -left-8 bg-white rounded-2xl shadow-premium p-6 max-w-[200px]">
-                    <div className="text-4xl font-bold text-primary mb-1">30+</div>
-                    <div className="text-gray-600">Años de experiencia</div>
-                  </div>
-
-                  {/* Decorative element */}
-                  <div className="absolute -top-4 -right-4 w-24 h-24 bg-primary/10 rounded-2xl -z-10" />
-                  <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-primary/5 rounded-full -z-10" />
+              <div className="relative">
+                <div className="relative aspect-[4/5] overflow-hidden">
+                  <Image src="/contacto.jpeg" alt="Equipo de Lerogo" fill className="object-cover" />
                 </div>
-              </AnimateOnScroll>
+                <div className="absolute bottom-6 left-6 max-w-[240px] bg-white p-5 shadow-xl">
+                  <p className="text-4xl font-semibold text-primary">30+</p>
+                  <p className="mt-1 text-sm text-gray-600">años de experiencia en obra y carpintería</p>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Stats - Renovated */}
-        <section className="py-20 gradient-primary relative overflow-hidden">
-          {/* Decorative patterns */}
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute top-0 left-0 w-64 h-64 bg-white rounded-full blur-3xl" />
-            <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl" />
-          </div>
-
-          <div className="container mx-auto px-4 relative z-10">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-              <StatCard value={30} suffix="+" label="Años de Experiencia" delay={0} />
-              <StatCard value={15} suffix="+" label="Profesionales" delay={100} />
-              <StatCard value={100} suffix="%" label="Compromiso" delay={200} />
-            </div>
-          </div>
-        </section>
-
-        {/* Contact Info - Renovated */}
-        <section className="py-24">
+        <section className="bg-secondary py-16 text-white">
           <div className="container mx-auto px-4">
-            <AnimateOnScroll animation="fade-in-up" className="text-center mb-16">
-              <span className="inline-block px-4 py-2 bg-primary/5 text-primary text-sm font-semibold rounded-full mb-4">
-                Contacto
-              </span>
-              <h2 className="text-4xl md:text-5xl font-bold text-secondary mb-6">
-                Estamos para ayudarte
-              </h2>
-              <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                Múltiples formas de comunicarte con nosotros
-              </p>
-            </AnimateOnScroll>
-
-            <div className="grid gap-8 md:grid-cols-3 max-w-5xl mx-auto">
+            <div className="grid divide-y divide-white/10 md:grid-cols-3 md:divide-x md:divide-y-0">
               {[
-                {
-                  icon: <Phone className="h-7 w-7" />,
-                  title: "WhatsApp",
-                  details: ["+598 95 741 610"],
-                  action: "Escribir ahora",
-                  href: "https://wa.me/59895741610",
-                  highlight: true,
-                },
-                {
-                  icon: <Mail className="h-7 w-7" />,
-                  title: "Email",
-                  details: ["administracion@lerogosrl.com"],
-                  action: "Enviar email",
-                  href: "mailto:administracion@lerogosrl.com",
-                },
-                {
-                  icon: <MapPin className="h-7 w-7" />,
-                  title: "Oficina",
-                  details: ["Vigía 5194, Montevideo"],
-                  action: "Ver en mapa",
-                  href: "https://maps.google.com",
-                },
-              ].map((item, index) => (
-                <AnimateOnScroll key={index} animation="fade-in-up" delay={index * 100}>
-                  <Card
-                    className={`
-                      group overflow-hidden border-2 h-full
-                      transition-all duration-300 hover-lift
-                      ${item.highlight
-                        ? "border-primary bg-primary/5 hover:border-primary"
-                        : "border-gray-100 hover:border-primary/50"
-                      }
-                    `}
-                  >
-                    <CardContent className="p-8">
-                      <div
-                        className={`
-                          w-14 h-14 rounded-2xl flex items-center justify-center mb-6
-                          transition-colors duration-300
-                          ${item.highlight
-                            ? "bg-primary text-white"
-                            : "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white"
-                          }
-                        `}
-                      >
-                        {item.icon}
-                      </div>
-                      <h3 className="text-2xl font-bold text-secondary mb-3">{item.title}</h3>
-                      <div className="space-y-1 mb-6">
-                        {item.details.map((detail, i) => (
-                          <p key={i} className="text-gray-600 text-lg">{detail}</p>
-                        ))}
-                      </div>
-                      <Link
-                        href={item.href}
-                        className="
-                          inline-flex items-center gap-2
-                          text-primary font-semibold
-                          group-hover:gap-3 transition-all
-                        "
-                      >
-                        {item.action}
-                        <ChevronRight className="w-4 h-4" />
-                      </Link>
-                    </CardContent>
-                  </Card>
-                </AnimateOnScroll>
+                ["Carpintería", "Muebles, placares, cocinas, oficinas y terminaciones."],
+                ["Construcción", "Reformas, ampliaciones, locales y sistemas livianos."],
+                ["Taller propio", "Cortes, laminado ABS, maquinaria y fabricación a medida."],
+              ].map(([title, text]) => (
+                <div key={title} className="py-7 md:px-8 md:py-4">
+                  <h3 className="text-xl font-semibold">{title}</h3>
+                  <p className="mt-3 leading-relaxed text-white/55">{text}</p>
+                </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-[#f6f4ef] py-20 md:py-24">
+          <div className="container mx-auto px-4">
+            <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="section-kicker">Proyectos reales</p>
+                <h2 className="section-title mt-4">Trabajos destacados</h2>
+              </div>
+              <Button asChild variant="outline">
+                <Link href="/proyectos">
+                  Ver galería completa
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
+            <ProjectGallery limit={9} />
+          </div>
+        </section>
+
+        <section className="bg-white py-20">
+          <div className="container mx-auto px-4">
+            <div className="mb-10 text-center">
+              <p className="section-kicker">Contacto</p>
+              <h2 className="section-title mt-4">Tres formas simples de empezar</h2>
+            </div>
+            <div className="grid gap-px overflow-hidden border border-border bg-border md:grid-cols-3">
+              {contacts.map(item => {
+                const Icon = item.icon
+
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target={item.href.startsWith("http") ? "_blank" : undefined}
+                    rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="group bg-white p-7 transition hover:bg-[#fbfaf6]"
+                  >
+                    <Icon className="h-7 w-7 text-primary" />
+                    <p className="mt-5 text-sm font-semibold uppercase tracking-[0.16em] text-gray-400">{item.label}</p>
+                    <p className="mt-2 text-lg font-semibold text-secondary group-hover:text-primary">{item.value}</p>
+                  </a>
+                )
+              })}
             </div>
           </div>
         </section>

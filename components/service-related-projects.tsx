@@ -91,7 +91,7 @@ export function ServiceRelatedProjects({
             <section className="py-24 bg-white">
                 <div className="container mx-auto px-4">
                     <div className="text-center mb-12">
-                        <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">
+                        <span className="inline-block px-4 py-2  bg-primary/10 text-primary font-medium text-sm mb-4">
                             Portfolio
                         </span>
                         <h2 className="text-4xl font-bold text-secondary">
@@ -123,7 +123,7 @@ export function ServiceRelatedProjects({
                     <AnimateOnScroll animation="fade-in-up">
                         <div className="flex items-end justify-between mb-12">
                             <div>
-                                <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">
+                                <span className="inline-block px-4 py-2  bg-primary/10 text-primary font-medium text-sm mb-4">
                                     Portfolio
                                 </span>
                                 <h2 className="text-4xl font-bold text-secondary">
@@ -142,7 +142,7 @@ export function ServiceRelatedProjects({
                         {projectCards.map((project, index) => (
                             <AnimateOnScroll key={project.id} animation="fade-in-up" delay={index * 100}>
                                 <div
-                                    className="group relative aspect-[4/3] rounded-2xl overflow-hidden shadow-lg cursor-pointer hover:shadow-2xl transition-all duration-300"
+                                    className="group relative aspect-[4/3]  overflow-hidden shadow-lg cursor-pointer hover:shadow-2xl transition-all duration-300"
                                     onClick={() => project.firstImage && openLightbox(project.firstImage)}
                                 >
                                     <Image
@@ -159,7 +159,7 @@ export function ServiceRelatedProjects({
                                     {/* Badge */}
                                     <div className="absolute top-3 left-3">
                                         <Badge className="bg-primary/90 text-white text-xs">
-                                            {project.categoryName}
+                                            {serviceTitle}
                                         </Badge>
                                     </div>
 
@@ -196,7 +196,7 @@ export function ServiceRelatedProjects({
                             alt="Proyecto"
                             width={1400}
                             height={900}
-                            className="max-h-[85vh] max-w-[90vw] object-contain rounded-lg"
+                            className="max-h-[85vh] max-w-[90vw] object-contain "
                         />
 
                         <Button

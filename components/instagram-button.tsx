@@ -14,7 +14,7 @@ export default function InstagramButton() {
       >
         <Button
           size="icon"
-          className="h-14 w-14 rounded-full bg-gradient-to-tr from-purple-600 via-pink-500 to-orange-400 shadow-lg hover:from-purple-700 hover:via-pink-600 hover:to-orange-500"
+          className="h-14 w-14  bg-gradient-to-tr from-purple-600 via-pink-500 to-orange-400 shadow-lg hover:from-purple-700 hover:via-pink-600 hover:to-orange-500"
         >
           <Instagram className="h-7 w-7 text-white" />
         </Button>

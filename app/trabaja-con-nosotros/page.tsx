@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 import Image from "next/image"
@@ -15,6 +15,7 @@ import Footer from "@/components/footer"
 import WhatsAppButton from "@/components/whatsapp-button"
 import InstagramButton from "@/components/instagram-button"
 import { AnimateOnScroll } from "@/components/animate-on-scroll"
+import { submitJsonForm } from "@/lib/forms"
 
 const benefits = [
   {
@@ -76,17 +77,7 @@ export default function CareerPage() {
         message: formData.message,
       }
 
-      const response = await fetch('/api/send-career.php', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(submissionData),
-      })
-
-      if (!response.ok) {
-        throw new Error('Error al enviar el formulario')
-      }
+      await submitJsonForm("send-career.php", submissionData)
 
       setIsSubmitting(false)
       setIsSuccess(true)
@@ -96,9 +87,8 @@ export default function CareerPage() {
         setFormData({ name: "", email: "", phone: "", role: "", message: "", cv: null })
       }, 3000)
     } catch (error) {
-      console.error('Error:', error)
       setIsSubmitting(false)
-      alert('Hubo un error al enviar la postulación. Por favor, intentá nuevamente.')
+      alert(error instanceof Error ? error.message : "Hubo un error al enviar la postulacion. Por favor, intenta nuevamente.")
     }
   }
 
@@ -119,7 +109,7 @@ export default function CareerPage() {
 
             <div className="relative z-10 px-8 lg:px-16 py-24 w-full">
               <AnimateOnScroll animation="fade-in-up">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/20 text-primary font-medium text-sm mb-6">
+                <div className="inline-flex items-center gap-2 px-4 py-2  bg-primary/20 text-primary font-medium text-sm mb-6">
                   <Briefcase className="h-4 w-4" />
                   Únete al equipo
                 </div>
@@ -159,7 +149,7 @@ export default function CareerPage() {
               <AnimateOnScroll animation="fade-in-up" delay={400}>
                 <a
                   href="#postulacion"
-                  className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-xl font-semibold transition-all"
+                  className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-8 py-4  font-semibold transition-all"
                 >
                   Postularme ahora
                   <ArrowRight className="h-5 w-5" />
@@ -185,7 +175,7 @@ export default function CareerPage() {
           <div className="container mx-auto px-4">
             <AnimateOnScroll animation="fade-in-up">
               <div className="text-center mb-16">
-                <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">
+                <span className="inline-block px-4 py-2  bg-primary/10 text-primary font-medium text-sm mb-4">
                   Beneficios
                 </span>
                 <h2 className="text-4xl font-bold text-secondary">¿Por qué Lerogo?</h2>
@@ -195,8 +185,8 @@ export default function CareerPage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {benefits.map((benefit, index) => (
                 <AnimateOnScroll key={benefit.title} animation="fade-in-up" delay={index * 100}>
-                  <div className="bg-white rounded-2xl p-8 text-center shadow-lg hover:shadow-xl transition-all duration-300 group h-full min-h-[250px] flex flex-col">
-                    <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-6 group-hover:bg-primary group-hover:scale-110 transition-all">
+                  <div className="bg-white  p-8 text-center shadow-lg hover:shadow-xl transition-all duration-300 group h-full min-h-[250px] flex flex-col">
+                    <div className="w-16 h-16  bg-primary/10 flex items-center justify-center mx-auto mb-6 group-hover:bg-primary group-hover:scale-110 transition-all">
                       <benefit.icon className="h-8 w-8 text-primary group-hover:text-white transition-colors" />
                     </div>
                     <h3 className="text-xl font-bold text-secondary mb-3">{benefit.title}</h3>
@@ -214,7 +204,7 @@ export default function CareerPage() {
             <div className="max-w-4xl mx-auto">
               <AnimateOnScroll animation="fade-in-up">
                 <div className="text-center mb-12">
-                  <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">
+                  <span className="inline-block px-4 py-2  bg-primary/10 text-primary font-medium text-sm mb-4">
                     Postulación
                   </span>
                   <h2 className="text-4xl font-bold text-secondary mb-4">Envianos tu Propuesta</h2>
@@ -226,8 +216,8 @@ export default function CareerPage() {
 
               <AnimateOnScroll animation="fade-in" delay={200}>
                 {isSuccess ? (
-                  <div className="bg-primary/10 rounded-3xl p-12 text-center">
-                    <div className="w-20 h-20 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
+                  <div className="bg-primary/10 p-12 text-center">
+                    <div className="w-20 h-20  bg-primary/20 flex items-center justify-center mx-auto mb-6">
                       <CheckCircle2 className="h-10 w-10 text-primary" />
                     </div>
                     <h3 className="text-2xl font-bold text-secondary mb-3">¡Postulación enviada!</h3>
@@ -236,7 +226,7 @@ export default function CareerPage() {
                     </p>
                   </div>
                 ) : (
-                  <div className="bg-gray-50 rounded-3xl p-8 lg:p-12">
+                  <div className="bg-gray-50 p-8 lg:p-12">
                     <form onSubmit={handleSubmit} className="space-y-6">
                       <div className="grid md:grid-cols-2 gap-6">
                         <div className="space-y-2">

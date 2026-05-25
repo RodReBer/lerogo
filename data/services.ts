@@ -1,10 +1,18 @@
-import { Hammer, Building2, Sofa, DoorClosed, Scissors, Layers, Home, Store } from "lucide-react"
+export type ServiceIcon =
+  | "Hammer"
+  | "Building2"
+  | "Sofa"
+  | "DoorClosed"
+  | "Scissors"
+  | "Layers"
+  | "Home"
+  | "Store"
 
 export interface Service {
   title: string
   description: string
   image: string
-  icon?: JSX.element
+  icon?: ServiceIcon
   features: string[]
   slug: string
 }

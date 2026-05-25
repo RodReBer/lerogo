@@ -25,9 +25,9 @@ export function InfiniteSlider({ items, speed = 30 }: InfiniteSliderProps) {
                 {duplicatedItems.map((item, index) => (
                     <div
                         key={`${item.year}-${index}`}
-                        className="flex-shrink-0 flex items-center gap-3 bg-gray-50 rounded-2xl px-6 py-4 border border-gray-100 hover:border-primary hover:shadow-lg transition-all group"
+                        className="flex-shrink-0 flex items-center gap-3 bg-gray-50  px-6 py-4 border border-gray-100 hover:border-primary hover:shadow-lg transition-all group"
                     >
-                        <div className="w-14 h-14 rounded-xl bg-secondary flex items-center justify-center group-hover:bg-primary transition-colors">
+                        <div className="w-14 h-14  bg-secondary flex items-center justify-center group-hover:bg-primary transition-colors">
                             <span className="text-sm font-bold text-white">{item.year}</span>
                         </div>
                         <p className="text-gray-700 font-medium whitespace-nowrap">{item.text}</p>

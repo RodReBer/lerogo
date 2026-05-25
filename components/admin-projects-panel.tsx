@@ -11,6 +11,7 @@ import {
     generateSlug,
     Project,
     ProjectMedia,
+    ProjectCategory,
 } from "@/lib/firebase-projects"
 import { services } from "@/data/services"
 import {
@@ -29,24 +30,36 @@ import {
 } from "lucide-react"
 import Image from "next/image"
 
+type ProjectFormData = Pick<Project, "name" | "slug" | "categoryIds"> &
+    Pick<Partial<Project>, "description" | "serviceIds">
+
 // Login Component
 function AdminLogin() {
     const { login } = useAdminAuth()
+    const [email, setEmail] = useState(process.env.NEXT_PUBLIC_ADMIN_EMAIL || "")
     const [password, setPassword] = useState("")
     const [error, setError] = useState("")
+    const [isSubmitting, setIsSubmitting] = useState(false)
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
-        if (!login(password)) {
-            setError("Contraseña incorrecta")
+        setError("")
+        setIsSubmitting(true)
+
+        try {
+            await login(email, password)
+        } catch {
+            setError("No se pudo iniciar sesión. Revisá el email y la contraseña.")
+        } finally {
+            setIsSubmitting(false)
         }
     }
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-900">
-            <div className="bg-gray-800 p-8 rounded-2xl shadow-2xl max-w-md w-full mx-4">
+            <div className="bg-gray-800 p-8  shadow-2xl max-w-md w-full mx-4">
                 <div className="text-center mb-8">
-                    <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="w-16 h-16 bg-primary/20  flex items-center justify-center mx-auto mb-4">
                         <FolderOpen className="w-8 h-8 text-primary" />
                     </div>
                     <h1 className="text-2xl font-bold text-white">Panel de Proyectos</h1>
@@ -55,18 +68,28 @@ function AdminLogin() {
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <input
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="Email"
+                        className="w-full px-4 py-3 bg-gray-700 border border-gray-600  text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                        required
+                    />
+                    <input
                         type="password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="Contraseña"
-                        className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                        className="w-full px-4 py-3 bg-gray-700 border border-gray-600  text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                        required
                     />
                     {error && <p className="text-red-400 text-sm">{error}</p>}
                     <button
                         type="submit"
-                        className="w-full py-3 bg-primary hover:bg-primary/90 text-white font-medium rounded-lg transition-colors"
+                        disabled={isSubmitting}
+                        className="w-full py-3 bg-primary hover:bg-primary/90 text-white font-medium  transition-colors disabled:opacity-60"
                     >
-                        Ingresar
+                        {isSubmitting ? "Ingresando..." : "Ingresar"}
                     </button>
                 </form>
             </div>
@@ -76,7 +99,7 @@ function AdminLogin() {
 
 // Main Admin Panel
 export default function AdminProjectsPanel() {
-    const { isAuthenticated, logout } = useAdminAuth()
+    const { isAuthenticated, isLoading, logout } = useAdminAuth()
     const [projects, setProjects] = useState<Project[]>([])
     const [loading, setLoading] = useState(true)
     const [uploading, setUploading] = useState(false)
@@ -104,6 +127,14 @@ export default function AdminProjectsPanel() {
         }
     }, [isAuthenticated, loadProjects])
 
+    if (isLoading) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-gray-900">
+                <Loader2 className="w-8 h-8 animate-spin text-primary" />
+            </div>
+        )
+    }
+
     if (!isAuthenticated) {
         return <AdminLogin />
     }
@@ -123,14 +154,16 @@ export default function AdminProjectsPanel() {
                                 setEditingProject(null)
                                 setShowProjectModal(true)
                             }}
-                            className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 rounded-lg font-medium transition-colors"
+                            className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90  font-medium transition-colors"
                         >
                             <Plus className="w-4 h-4" />
                             Nuevo Proyecto
                         </button>
                         <button
-                            onClick={logout}
-                            className="p-2 hover:bg-gray-700 rounded-lg transition-colors text-gray-400 hover:text-white"
+                            onClick={() => {
+                                void logout()
+                            }}
+                            className="p-2 hover:bg-gray-700  transition-colors text-gray-400 hover:text-white"
                             title="Cerrar sesión"
                         >
                             <LogOut className="w-5 h-5" />
@@ -242,7 +275,7 @@ function ProjectsGrid({
             {projects.map((project) => (
                 <div
                     key={project.id}
-                    className="group bg-gray-800 rounded-2xl overflow-hidden hover:ring-2 hover:ring-primary transition-all"
+                    className="group bg-gray-800  overflow-hidden hover:ring-2 hover:ring-primary transition-all"
                 >
                     {/* Cover Image */}
                     <div className="aspect-video bg-gray-700 relative">
@@ -268,7 +301,7 @@ function ProjectsGrid({
                         )}
 
                         {/* Media Count */}
-                        <div className="absolute bottom-2 left-2 px-2 py-1 bg-gray-900/80 rounded text-xs">
+                        <div className="absolute bottom-2 left-2 px-2 py-1 bg-gray-900/80  text-xs">
                             {project.media.length} archivos
                         </div>
 
@@ -276,13 +309,13 @@ function ProjectsGrid({
                         <div className="absolute top-2 right-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                             <button
                                 onClick={() => onEdit(project)}
-                                className="p-2 bg-gray-900/80 hover:bg-gray-900 rounded-lg transition-colors"
+                                className="p-2 bg-gray-900/80 hover:bg-gray-900  transition-colors"
                             >
                                 <Edit className="w-4 h-4" />
                             </button>
                             <button
                                 onClick={() => onDelete(project.id)}
-                                className="p-2 bg-red-600/80 hover:bg-red-600 rounded-lg transition-colors"
+                                className="p-2 bg-red-600/80 hover:bg-red-600  transition-colors"
                             >
                                 <Trash2 className="w-4 h-4" />
                             </button>
@@ -297,7 +330,7 @@ function ProjectsGrid({
                         {project.serviceIds && project.serviceIds.length > 0 && (
                             <div className="flex flex-wrap gap-1 mt-2">
                                 {project.serviceIds.map(slug => (
-                                    <span key={slug} className="px-2 py-0.5 bg-primary/20 text-primary text-xs rounded-full">
+                                    <span key={slug} className="px-2 py-0.5 bg-primary/20 text-primary text-xs ">
                                         {services.find(s => s.slug === slug)?.title || slug}
                                     </span>
                                 ))}
@@ -339,7 +372,7 @@ function CategoriesGrid({
             {categories.map((category) => (
                 <div
                     key={category.id}
-                    className="group bg-gray-800 rounded-2xl overflow-hidden hover:ring-2 hover:ring-primary transition-all"
+                    className="group bg-gray-800  overflow-hidden hover:ring-2 hover:ring-primary transition-all"
                 >
                     <div className="aspect-video bg-gray-700 relative flex items-center justify-center">
                         <FolderOpen className="w-12 h-12 text-gray-500" />
@@ -347,13 +380,13 @@ function CategoriesGrid({
                         <div className="absolute top-2 right-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                             <button
                                 onClick={() => onEdit(category)}
-                                className="p-2 bg-gray-900/80 hover:bg-gray-900 rounded-lg transition-colors"
+                                className="p-2 bg-gray-900/80 hover:bg-gray-900  transition-colors"
                             >
                                 <Edit className="w-4 h-4" />
                             </button>
                             <button
                                 onClick={() => onDelete(category.id)}
-                                className="p-2 bg-red-600/80 hover:bg-red-600 rounded-lg transition-colors"
+                                className="p-2 bg-red-600/80 hover:bg-red-600  transition-colors"
                             >
                                 <Trash2 className="w-4 h-4" />
                             </button>
@@ -404,12 +437,12 @@ function CategoryModal({
 
     return (
         <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-            <div className="bg-gray-800 rounded-2xl max-w-md w-full p-6">
+            <div className="bg-gray-800  max-w-md w-full p-6">
                 <div className="flex items-center justify-between mb-6">
                     <h2 className="text-xl font-bold">
                         {category ? "Editar Categoría" : "Nueva Categoría"}
                     </h2>
-                    <button onClick={onClose} className="p-2 hover:bg-gray-700 rounded-lg">
+                    <button onClick={onClose} className="p-2 hover:bg-gray-700 ">
                         <X className="w-5 h-5" />
                     </button>
                 </div>
@@ -424,7 +457,7 @@ function CategoryModal({
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                             placeholder="Ej: Cocinas"
-                            className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary"
+                            className="w-full px-4 py-3 bg-gray-700 border border-gray-600  text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary"
                             required
                         />
                     </div>
@@ -438,7 +471,7 @@ function CategoryModal({
                             onChange={(e) => setDescription(e.target.value)}
                             placeholder="Descripción opcional..."
                             rows={3}
-                            className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary resize-none"
+                            className="w-full px-4 py-3 bg-gray-700 border border-gray-600  text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary resize-none"
                         />
                     </div>
 
@@ -446,14 +479,14 @@ function CategoryModal({
                         <button
                             type="button"
                             onClick={onClose}
-                            className="flex-1 py-3 bg-gray-700 hover:bg-gray-600 rounded-lg font-medium transition-colors"
+                            className="flex-1 py-3 bg-gray-700 hover:bg-gray-600  font-medium transition-colors"
                         >
                             Cancelar
                         </button>
                         <button
                             type="submit"
                             disabled={saving || !name.trim()}
-                            className="flex-1 py-3 bg-primary hover:bg-primary/90 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                            className="flex-1 py-3 bg-primary hover:bg-primary/90  font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                         >
                             {saving ? (
                                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -478,7 +511,7 @@ function ProjectModal({
 }: {
     project: Project | null
     onClose: () => void
-    onSave: (data: Partial<Project>, newMedia: File[]) => Promise<void>
+    onSave: (data: ProjectFormData, newMedia: File[]) => Promise<void>
     uploading: boolean
 }) {
     const [name, setName] = useState(project?.name || "")
@@ -527,12 +560,12 @@ function ProjectModal({
 
     return (
         <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4 overflow-y-auto">
-            <div className="bg-gray-800 rounded-2xl max-w-2xl w-full p-6 my-8">
+            <div className="bg-gray-800  max-w-2xl w-full p-6 my-8">
                 <div className="flex items-center justify-between mb-6">
                     <h2 className="text-xl font-bold">
                         {project ? "Editar Proyecto" : "Nuevo Proyecto"}
                     </h2>
-                    <button onClick={onClose} className="p-2 hover:bg-gray-700 rounded-lg">
+                    <button onClick={onClose} className="p-2 hover:bg-gray-700 ">
                         <X className="w-5 h-5" />
                     </button>
                 </div>
@@ -547,7 +580,7 @@ function ProjectModal({
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                             placeholder="Ej: Proyecto Casa García"
-                            className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary"
+                            className="w-full px-4 py-3 bg-gray-700 border border-gray-600  text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary"
                             required
                         />
                     </div>
@@ -561,7 +594,7 @@ function ProjectModal({
                             onChange={(e) => setDescription(e.target.value)}
                             placeholder="Descripción opcional..."
                             rows={3}
-                            className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary resize-none"
+                            className="w-full px-4 py-3 bg-gray-700 border border-gray-600  text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary resize-none"
                         />
                     </div>
 
@@ -573,7 +606,7 @@ function ProjectModal({
                             </label>
                             <div className="grid grid-cols-4 gap-2">
                                 {project.media.map((media, index) => (
-                                    <div key={media.id} className="relative aspect-square bg-gray-700 rounded-lg overflow-hidden">
+                                    <div key={media.id} className="relative aspect-square bg-gray-700  overflow-hidden">
                                         {media.type === "video" ? (
                                             <video src={media.url} className="w-full h-full object-cover" muted />
                                         ) : (
@@ -604,7 +637,7 @@ function ProjectModal({
                                     type="button"
                                     onClick={() => toggleService(service.slug)}
                                     className={`
-                                        flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-all
+                                        flex items-center gap-2 px-3 py-2  text-sm font-medium transition-all
                                         ${selectedServices.includes(service.slug)
                                             ? "bg-primary text-white"
                                             : "bg-gray-700 text-gray-300 hover:bg-gray-600"
@@ -612,7 +645,7 @@ function ProjectModal({
                                     `}
                                 >
                                     <div className={`
-                                        w-4 h-4 rounded border flex items-center justify-center
+                                        w-4 h-4  border flex items-center justify-center
                                         ${selectedServices.includes(service.slug)
                                             ? "bg-white border-white"
                                             : "border-gray-500"
@@ -637,7 +670,7 @@ function ProjectModal({
                             Agregar archivos
                         </label>
 
-                        <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-600 rounded-lg cursor-pointer hover:border-primary transition-colors">
+                        <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-600  cursor-pointer hover:border-primary transition-colors">
                             <Upload className="w-8 h-8 text-gray-400 mb-2" />
                             <span className="text-gray-400 text-sm">Click para subir imágenes o videos</span>
                             <input
@@ -653,7 +686,7 @@ function ProjectModal({
                         {previewUrls.length > 0 && (
                             <div className="grid grid-cols-4 gap-2 mt-4">
                                 {previewUrls.map((url, index) => (
-                                    <div key={url} className="relative aspect-square bg-gray-700 rounded-lg overflow-hidden">
+                                    <div key={url} className="relative aspect-square bg-gray-700  overflow-hidden">
                                         {newFiles[index]?.type.startsWith("video/") ? (
                                             <video src={url} className="w-full h-full object-cover" muted />
                                         ) : (
@@ -662,7 +695,7 @@ function ProjectModal({
                                         <button
                                             type="button"
                                             onClick={() => removeNewFile(index)}
-                                            className="absolute top-1 right-1 p-1 bg-red-600 rounded-full"
+                                            className="absolute top-1 right-1 p-1 bg-red-600 "
                                         >
                                             <X className="w-3 h-3" />
                                         </button>
@@ -677,14 +710,14 @@ function ProjectModal({
                             type="button"
                             onClick={onClose}
                             disabled={uploading}
-                            className="flex-1 py-3 bg-gray-700 hover:bg-gray-600 rounded-lg font-medium transition-colors disabled:opacity-50"
+                            className="flex-1 py-3 bg-gray-700 hover:bg-gray-600  font-medium transition-colors disabled:opacity-50"
                         >
                             Cancelar
                         </button>
                         <button
                             type="submit"
                             disabled={uploading || !name.trim()}
-                            className="flex-1 py-3 bg-primary hover:bg-primary/90 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                            className="flex-1 py-3 bg-primary hover:bg-primary/90  font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                         >
                             {uploading ? (
                                 <>

@@ -4,179 +4,98 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Hammer } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import WhatsAppButton from "@/components/whatsapp-button"
 import InstagramButton from "@/components/instagram-button"
+import { Button } from "@/components/ui/button"
 import { services } from "@/data/services"
-import { AnimateOnScroll } from "@/components/animate-on-scroll"
 import { useBudgetModal } from "@/contexts/budget-modal-context"
 
 export default function ServicesPage() {
   const { openBudgetModal } = useBudgetModal()
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-[#f6f4ef]">
       <Navbar />
       <main className="flex-1">
-
-        {/* Hero Section */}
-        <section className="relative min-h-[60vh] flex items-center bg-secondary overflow-hidden">
-          {/* Background Pattern */}
-          <div className="absolute inset-0 opacity-5">
-            <div className="absolute inset-0" style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-            }} />
-          </div>
-
-          <div className="container mx-auto px-4 py-24 text-center relative z-10">
-            <AnimateOnScroll animation="fadeInUp">
-              <span className="inline-block px-4 py-2 rounded-full bg-primary/20 text-primary font-medium text-sm mb-6">
-                Nuestros Servicios
-              </span>
-            </AnimateOnScroll>
-
-            <AnimateOnScroll animation="fadeInUp" delay={100}>
-              <h1 className="text-5xl lg:text-7xl font-bold text-white mb-6 leading-tight">
-                Soluciones <span className="text-primary">Integrales</span>
+        <section className="bg-secondary pt-36 pb-20 text-white">
+          <div className="container mx-auto grid gap-10 px-4 lg:grid-cols-[0.9fr_1fr] lg:items-end">
+            <div>
+              <p className="section-kicker text-primary-light">Servicios</p>
+              <h1 className="mt-5 text-4xl font-semibold leading-tight md:text-6xl">
+                Obra y carpintería bajo una misma coordinación
               </h1>
-            </AnimateOnScroll>
-
-            <AnimateOnScroll animation="fadeInUp" delay={200}>
-              <p className="text-xl text-white/70 max-w-2xl mx-auto mb-8">
-                Carpintería, construcción, muebles a medida y mucho más.
-                Más de 30 años creando espacios únicos.
+            </div>
+            <div>
+              <p className="max-w-2xl text-lg leading-relaxed text-white/65">
+                Desde una pieza cortada a medida hasta una reforma completa: el foco está en medir,
+                fabricar, instalar y entregar con criterio.
               </p>
-            </AnimateOnScroll>
-
-            <AnimateOnScroll animation="fadeIn" delay={300}>
-              <div className="flex justify-center gap-4">
-                <Button
-                  size="lg"
-                  className="bg-primary hover:bg-primary/90 text-white px-8 py-6 text-lg"
-                  onClick={openBudgetModal}
-                >
-                  <Hammer className="mr-2 h-5 w-5" />
-                  Pedir Presupuesto
-                </Button>
-              </div>
-            </AnimateOnScroll>
+              <Button className="mt-8 bg-primary text-white hover:bg-primary/90" onClick={openBudgetModal}>
+                <Hammer className="mr-2 h-5 w-5" />
+                Pedir presupuesto
+              </Button>
+            </div>
           </div>
         </section>
 
-        {/* Services Bento Grid */}
-        <section className="py-24 bg-gray-50">
+        <section className="py-16 md:py-24">
           <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {services.map((service, index) => {
-                // First service is featured (large)
-                const isFeatured = index === 0
-
-                return (
-                  <AnimateOnScroll
-                    key={service.slug}
-                    animation="fadeInUp"
-                    delay={index * 100}
-                    className={isFeatured ? "md:col-span-2 md:row-span-2" : ""}
-                  >
-                    <Link
-                      href={`/servicios/${service.slug}`}
-                      className={`
-                        group relative flex flex-col overflow-hidden rounded-2xl
-                        bg-white shadow-lg hover:shadow-2xl
-                        transition-all duration-500
-                        ${isFeatured ? "h-full min-h-[500px]" : "h-[280px]"}
-                      `}
-                    >
-                      {/* Image */}
-                      <div className="absolute inset-0">
-                        <Image
-                          src={service.image || "/placeholder.svg"}
-                          alt={service.title}
-                          fill
-                          className="object-cover transition-transform duration-700 group-hover:scale-110"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/50 to-transparent opacity-80" />
-                      </div>
-
-                      {/* Number */}
-                      <span className="absolute top-4 right-4 text-7xl font-black text-white/10">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-
-                      {/* Content */}
-                      <div className="relative z-10 mt-auto p-6">
-                        <h3 className={`
-                          font-bold text-white mb-2
-                          ${isFeatured ? "text-3xl" : "text-xl"}
-                        `}>
-                          {service.title}
-                        </h3>
-                        <p className={`
-                          text-white/70 mb-4 line-clamp-2
-                          ${isFeatured ? "text-lg" : "text-sm"}
-                        `}>
-                          {service.description}
-                        </p>
-
-                        {/* Features (only on featured) */}
-                        {isFeatured && (
-                          <ul className="space-y-2 mb-6">
-                            {service.features.slice(0, 4).map((feature, idx) => (
-                              <li key={idx} className="flex items-center gap-2 text-white/80 text-sm">
-                                <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-                                {feature}
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-
-                        <div className="flex items-center gap-2 text-white font-semibold group-hover:gap-4 transition-all">
-                          Ver servicio
-                          <ArrowRight className="h-4 w-4" />
-                        </div>
-                      </div>
-                    </Link>
-                  </AnimateOnScroll>
-                )
-              })}
+            <div className="grid gap-px overflow-hidden border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
+              {services.map((service, index) => (
+                <Link
+                  key={service.slug}
+                  href={`/servicios/${service.slug}`}
+                  className="group bg-white transition hover:bg-[#fbfaf6]"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <Image
+                      src={service.image}
+                      alt={service.title}
+                      fill
+                      className="object-cover transition duration-500 group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                    />
+                    <div className="absolute left-5 top-5 bg-secondary px-3 py-1 text-xs font-semibold text-white">
+                      {String(index + 1).padStart(2, "0")}
+                    </div>
+                  </div>
+                  <div className="p-6">
+                    <h2 className="text-2xl font-semibold text-secondary group-hover:text-primary">
+                      {service.title}
+                    </h2>
+                    <p className="mt-3 line-clamp-3 leading-relaxed text-gray-600">{service.description}</p>
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {service.features.slice(0, 3).map(feature => (
+                        <span key={feature} className="bg-[#f0ece4] px-3 py-1 text-xs text-gray-600">
+                          {feature}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                      Ver detalle
+                      <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </Link>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* CTA Section */}
-        <section className="relative py-24 bg-primary overflow-hidden">
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute inset-0" style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-            }} />
-          </div>
-
-          <div className="container mx-auto px-4 relative z-10">
-            <div className="max-w-3xl mx-auto text-center">
-              <AnimateOnScroll animation="fadeInUp">
-                <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6">
-                  ¿No encontrás lo que buscás?
-                </h2>
-              </AnimateOnScroll>
-
-              <AnimateOnScroll animation="fadeIn" delay={200}>
-                <p className="text-xl text-white/80 mb-10">
-                  Contáctanos y cuéntanos tu proyecto. Nos adaptamos a tus necesidades.
-                </p>
-              </AnimateOnScroll>
-
-              <AnimateOnScroll animation="fadeInUp" delay={300}>
-                <Button
-                  size="lg"
-                  className="bg-white hover:bg-white/90 text-primary px-8 py-6 text-lg font-semibold"
-                  onClick={openBudgetModal}
-                >
-                  Contactar Ahora
-                </Button>
-              </AnimateOnScroll>
+        <section className="bg-white py-16">
+          <div className="container mx-auto grid gap-8 px-4 md:grid-cols-[1fr_auto] md:items-center">
+            <div>
+              <p className="section-kicker">A medida</p>
+              <h2 className="mt-3 text-3xl font-semibold text-secondary">¿Tu proyecto no entra en una categoría?</h2>
+              <p className="mt-3 max-w-2xl leading-relaxed text-gray-600">
+                Es habitual. Mandanos fotos, medidas o una idea general y te orientamos sobre el camino más conveniente.
+              </p>
             </div>
+            <Button className="bg-primary text-white hover:bg-primary/90" onClick={openBudgetModal}>
+              Consultar
+            </Button>
           </div>
         </section>
       </main>

@@ -219,7 +219,7 @@ export const serviceContentBySlug: Record<string, ServiceContent> = {
       "En Lerogo ponemos a tu disposición un acabado de alta gama: el laminado con ABS aplicado sobre placas melamínicas de calidad superior. Este proceso consiste en cubrir y sellar los bordes y superficies de tableros con una tira plástica de ABS que aporta protección, estética y durabilidad.",
       "Gracias al laminado con ABS obtenés muebles con bordes prolijos, sin cantos expuestos, que ofrecen un aspecto limpio y moderno. Se mejora la resistencia frente al desgaste cotidiano (golpecitos, roces), la humedad y los cambios de temperatura.",
       "Se logra una terminación más uniforme y profesional, ideal para ambientes exigentes como cocinas, oficinas y muebles a medida. Además, trabajamos con una amplia gama de melamínicos (diferentes colores, texturas y estilos) para que puedas personalizar al máximo tus muebles, integrándolos a cualquier espacio.",
-      "En conjunto con nuestra maquinaria de último nivel y experiencia en carpintería, construcción, reformas y muebles sobre medida, este servicio de laminado con ABS se convierte en una garantía de calidad, acabado premium y vida útil prolongada.",
+      "En conjunto con nuestra maquinaria y experiencia en carpintería, construcción, reformas y muebles sobre medida, este servicio de laminado con ABS aporta calidad, terminación prolija y vida útil prolongada.",
     ],
     process: [
       { title: "Selección del material", description: "Elegimos el color y textura del ABS que mejor combine con tu proyecto.", icon: "lightbulb" },

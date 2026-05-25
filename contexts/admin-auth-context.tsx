@@ -1,43 +1,51 @@
 "use client"
 
-import { createContext, useContext, useState, useEffect, ReactNode } from "react"
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react"
+import {
+    onAuthStateChanged,
+    signInWithEmailAndPassword,
+    signOut,
+    type User,
+} from "firebase/auth"
+import { auth } from "@/lib/firebase"
 
 interface AdminAuthContextType {
+    user: User | null
     isAuthenticated: boolean
-    login: (password: string) => boolean
-    logout: () => void
+    isLoading: boolean
+    login: (email: string, password: string) => Promise<void>
+    logout: () => Promise<void>
 }
 
 const AdminAuthContext = createContext<AdminAuthContextType | undefined>(undefined)
 
 export function AdminAuthProvider({ children }: { children: ReactNode }) {
-    const [isAuthenticated, setIsAuthenticated] = useState(false)
+    const [user, setUser] = useState<User | null>(null)
+    const [isLoading, setIsLoading] = useState(true)
 
     useEffect(() => {
-        // Check if already authenticated
-        const authStatus = sessionStorage.getItem("lerogo_admin_auth")
-        if (authStatus === "true") {
-            setIsAuthenticated(true)
-        }
+        const unsubscribe = onAuthStateChanged(auth, currentUser => {
+            setUser(currentUser)
+            setIsLoading(false)
+        })
+
+        return unsubscribe
     }, [])
 
-    const login = (password: string): boolean => {
-        const adminPassword = process.env.NEXT_PUBLIC_ADMIN_PASSWORD || "lerogo2024admin"
-        if (password === adminPassword) {
-            setIsAuthenticated(true)
-            sessionStorage.setItem("lerogo_admin_auth", "true")
-            return true
-        }
-        return false
-    }
-
-    const logout = () => {
-        setIsAuthenticated(false)
-        sessionStorage.removeItem("lerogo_admin_auth")
-    }
+    const value = useMemo<AdminAuthContextType>(() => ({
+        user,
+        isAuthenticated: Boolean(user),
+        isLoading,
+        login: async (email: string, password: string) => {
+            await signInWithEmailAndPassword(auth, email, password)
+        },
+        logout: async () => {
+            await signOut(auth)
+        },
+    }), [isLoading, user])
 
     return (
-        <AdminAuthContext.Provider value={{ isAuthenticated, login, logout }}>
+        <AdminAuthContext.Provider value={value}>
             {children}
         </AdminAuthContext.Provider>
     )
