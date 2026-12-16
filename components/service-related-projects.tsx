@@ -6,7 +6,7 @@ import Link from "next/link"
 import { ArrowRight, X, ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { getProjectsByService, Project } from "@/lib/firebase-projects"
+import type { Project } from "@/lib/firebase-projects"
 import { ProjectLoading } from "@/components/project-loading"
 import { AnimateOnScroll } from "@/components/animate-on-scroll"
 
@@ -35,6 +35,7 @@ export function ServiceRelatedProjects({
 
         async function fetchProjects() {
             try {
+                const { getProjectsByService } = await import("@/lib/firebase-projects")
                 const data = await getProjectsByService(serviceSlug)
                 if (isMounted) {
                     setProjects(data)

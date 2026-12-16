@@ -64,7 +64,7 @@ export function BentoServices({
                                     <div className="flex flex-1 flex-col p-6">
                                         <div className="mb-5 flex items-center justify-between">
                                             <Icon className="h-6 w-6 text-primary" />
-                                            <span className="text-xs font-semibold text-gray-400">
+                                            <span className="text-xs font-semibold text-gray-500">
                                                 {String(index + 1).padStart(2, "0")}
                                             </span>
                                         </div>
