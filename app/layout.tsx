@@ -46,10 +46,12 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
-  // Al verificar el dominio en Google Search Console por etiqueta HTML, pegá el código en esta variable.
-  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
-    ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } }
-    : {}),
+  // Google Search Console se verifica con el archivo public/googlee3873b7bef9f3efd.html.
+  // Bing Webmaster Tools se verifica con esta meta (msvalidate.01).
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } : {}),
+    other: { "msvalidate.01": "E5F3E28159DD97B13CACF4DE52EE4B64" },
+  },
 }
 
 export const viewport: Viewport = {
