@@ -1,11 +1,14 @@
-import type { Metadata } from "next"
+import { JsonLd } from "@/components/json-ld"
 import { ServiceContent } from "@/components/service-content"
+import { serviceJsonLd, serviceMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Laminado con ABS | Servicios",
-  description: "Servicio de laminado con ABS para acabados de alta calidad en muebles y superficies.",
-}
+export const metadata = serviceMetadata("laminado-abs")
 
 export default function LaminadoAbsPage() {
-  return <ServiceContent slug="laminado-abs" />
+  return (
+    <>
+      <JsonLd data={serviceJsonLd("laminado-abs")} />
+      <ServiceContent slug="laminado-abs" />
+    </>
+  )
 }

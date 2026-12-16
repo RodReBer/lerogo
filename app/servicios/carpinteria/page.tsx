@@ -1,22 +1,14 @@
-"use client"
+import { JsonLd } from "@/components/json-ld"
+import { ServiceContent } from "@/components/service-content"
+import { serviceJsonLd, serviceMetadata } from "@/lib/seo"
 
-import Navbar from "@/components/navbar"
-import Footer from "@/components/footer"
-import ServiceContent from "@/components/service-content"
-import WhatsAppButton from "@/components/whatsapp-button"
-import InstagramButton from "@/components/instagram-button"
-import { getServiceBySlug } from "@/data/services"
+export const metadata = serviceMetadata("carpinteria")
 
 export default function CarpinteriaPage() {
-  const service = getServiceBySlug("carpinteria")
-
-  if (!service) {
-    return <div>Servicio no encontrado</div>
-  }
-
   return (
-    <div className="flex min-h-screen flex-col">
-      <ServiceContent service={service} />
-    </div>
+    <>
+      <JsonLd data={serviceJsonLd("carpinteria")} />
+      <ServiceContent slug="carpinteria" />
+    </>
   )
 }

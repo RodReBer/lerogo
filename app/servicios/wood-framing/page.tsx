@@ -1,12 +1,14 @@
-import type { Metadata } from "next"
+import { JsonLd } from "@/components/json-ld"
 import { ServiceContent } from "@/components/service-content"
+import { serviceJsonLd, serviceMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Wood Framing | Servicios",
-  description:
-    "Construcción con sistema Wood Framing para proyectos sustentables, eficientes y con excelente aislamiento térmico.",
-}
+export const metadata = serviceMetadata("wood-framing")
 
 export default function WoodFramingPage() {
-  return <ServiceContent slug="wood-framing" />
+  return (
+    <>
+      <JsonLd data={serviceJsonLd("wood-framing")} />
+      <ServiceContent slug="wood-framing" />
+    </>
+  )
 }

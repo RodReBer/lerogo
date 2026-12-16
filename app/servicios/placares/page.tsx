@@ -1,11 +1,14 @@
-import type { Metadata } from "next"
+import { JsonLd } from "@/components/json-ld"
 import { ServiceContent } from "@/components/service-content"
+import { serviceJsonLd, serviceMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Placares | Servicios",
-  description: "Diseño e instalación de placares a medida para optimizar el espacio en tu hogar.",
-}
+export const metadata = serviceMetadata("placares")
 
 export default function PlacaresPage() {
-  return <ServiceContent slug="placares" />
+  return (
+    <>
+      <JsonLd data={serviceJsonLd("placares")} />
+      <ServiceContent slug="placares" />
+    </>
+  )
 }

@@ -1,12 +1,14 @@
-import type { Metadata } from "next"
+import { JsonLd } from "@/components/json-ld"
 import { ServiceContent } from "@/components/service-content"
+import { serviceJsonLd, serviceMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Locales Comerciales | Servicios",
-  description:
-    "Diseño y construcción de locales comerciales a nuevo, adaptados a las necesidades específicas de cada negocio.",
-}
+export const metadata = serviceMetadata("locales-comerciales")
 
 export default function LocalesComercialesPage() {
-  return <ServiceContent slug="locales-comerciales" />
+  return (
+    <>
+      <JsonLd data={serviceJsonLd("locales-comerciales")} />
+      <ServiceContent slug="locales-comerciales" />
+    </>
+  )
 }

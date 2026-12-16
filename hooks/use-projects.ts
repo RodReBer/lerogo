@@ -1,16 +1,10 @@
 "use client"
 
 import { useQuery, useQueryClient } from "@tanstack/react-query"
-import {
-    getCategories,
-    getProjects,
-    getProjectsByCategory,
-    getProjectsByService,
-    getAllProjectImages,
-    getRandomProjects,
-    ProjectCategory,
-    Project,
-} from "@/lib/firebase-projects"
+import type { ProjectCategory, Project } from "@/lib/firebase-projects"
+
+// Firebase se carga recién cuando se piden proyectos: así no pesa en la carga inicial de cada página.
+const loadProjectsApi = () => import("@/lib/firebase-projects")
 
 // Query keys for cache management
 export const projectKeys = {
@@ -38,7 +32,7 @@ export function useInvalidateProjects() {
 export function useCategories() {
     return useQuery({
         queryKey: projectKeys.categories(),
-        queryFn: getCategories,
+        queryFn: async () => (await loadProjectsApi()).getCategories(),
         staleTime: 10 * 60 * 1000, // 10 minutes - categories don't change often
     })
 }
@@ -47,7 +41,7 @@ export function useCategories() {
 export function useProjects() {
     return useQuery({
         queryKey: projectKeys.projects(),
-        queryFn: getProjects,
+        queryFn: async () => (await loadProjectsApi()).getProjects(),
     })
 }
 
@@ -55,7 +49,7 @@ export function useProjects() {
 export function useProjectsByCategory(categoryId: string, enabled = true) {
     return useQuery({
         queryKey: projectKeys.projectsByCategory(categoryId),
-        queryFn: () => getProjectsByCategory(categoryId),
+        queryFn: async () => (await loadProjectsApi()).getProjectsByCategory(categoryId),
         enabled: enabled && !!categoryId,
     })
 }
@@ -64,7 +58,7 @@ export function useProjectsByCategory(categoryId: string, enabled = true) {
 export function useProjectsByService(serviceSlug: string, enabled = true) {
     return useQuery({
         queryKey: projectKeys.projectsByService(serviceSlug),
-        queryFn: () => getProjectsByService(serviceSlug),
+        queryFn: async () => (await loadProjectsApi()).getProjectsByService(serviceSlug),
         enabled: enabled && !!serviceSlug,
         staleTime: 5 * 60 * 1000, // 5 minutes
         structuralSharing: true, // Prevent unnecessary reference changes
@@ -75,7 +69,7 @@ export function useProjectsByService(serviceSlug: string, enabled = true) {
 export function useAllProjectImages(limit?: number) {
     return useQuery({
         queryKey: projectKeys.allImages(limit),
-        queryFn: () => getAllProjectImages(limit),
+        queryFn: async () => (await loadProjectsApi()).getAllProjectImages(limit),
         staleTime: 5 * 60 * 1000, // 5 minutes
         structuralSharing: true,
     })
@@ -85,7 +79,7 @@ export function useAllProjectImages(limit?: number) {
 export function useRandomProjects(limit: number = 6) {
     return useQuery({
         queryKey: projectKeys.randomProjects(limit),
-        queryFn: () => getRandomProjects(limit),
+        queryFn: async () => (await loadProjectsApi()).getRandomProjects(limit),
         staleTime: 2 * 60 * 1000, // 2 minutes for random
     })
 }
