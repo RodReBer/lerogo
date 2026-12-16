@@ -2,9 +2,8 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, CheckCircle2, ChevronRight, Hammer, Lightbulb, MapPin, PenToolIcon as Tool, Users } from "lucide-react"
+import { ArrowRight, CheckCircle2, ChevronDown, ChevronRight, Hammer, Lightbulb, MapPin, PenToolIcon as Tool, Users } from "lucide-react"
 
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Button } from "@/components/ui/button"
 import { AnimateOnScroll } from "@/components/animate-on-scroll"
 import Footer from "@/components/footer"
@@ -186,16 +185,18 @@ export function ServiceContent({ slug, service: propService }: ServiceContentPro
                   Hacer una consulta
                 </Button>
               </div>
-              <Accordion type="single" collapsible className="space-y-3">
+              {/* <details> deja las respuestas en el HTML estático: Google y los buscadores con IA las pueden leer y citar */}
+              <div className="space-y-3">
                 {faq.map(item => (
-                  <AccordionItem key={item.question} value={item.question} className="border bg-white px-5">
-                    <AccordionTrigger className="text-left font-semibold hover:no-underline">
-                      {item.question}
-                    </AccordionTrigger>
-                    <AccordionContent className="leading-relaxed text-gray-600">{item.answer}</AccordionContent>
-                  </AccordionItem>
+                  <details key={item.question} className="group border bg-white px-5">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-semibold [&::-webkit-details-marker]:hidden">
+                      <h3 className="text-base font-semibold">{item.question}</h3>
+                      <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                    </summary>
+                    <p className="pb-4 leading-relaxed text-gray-600">{item.answer}</p>
+                  </details>
                 ))}
-              </Accordion>
+              </div>
             </div>
           </section>
         )}

@@ -1,12 +1,14 @@
-import type { Metadata } from "next"
+import { JsonLd } from "@/components/json-ld"
 import { ServiceContent } from "@/components/service-content"
+import { serviceJsonLd, serviceMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Steel Framing | Servicios",
-  description:
-    "Construcción con sistema Steel Framing para proyectos residenciales y comerciales, ofreciendo mayor rapidez y eficiencia.",
-}
+export const metadata = serviceMetadata("steel-framing")
 
 export default function SteelFramingPage() {
-  return <ServiceContent slug="steel-framing" />
+  return (
+    <>
+      <JsonLd data={serviceJsonLd("steel-framing")} />
+      <ServiceContent slug="steel-framing" />
+    </>
+  )
 }

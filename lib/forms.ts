@@ -1,3 +1,12 @@
+type Gtag = (command: "event", name: string, params?: Record<string, unknown>) => void
+
+// Registra en Google Analytics 4 cada formulario enviado con éxito (contacto, presupuesto, CV).
+function trackFormLead(scriptName: string) {
+    if (typeof window === "undefined") return
+    const gtag = (window as unknown as { gtag?: Gtag }).gtag
+    gtag?.("event", "generate_lead", { form_name: scriptName.replace(/\.php$/, "") })
+}
+
 const formsApiBase = process.env.NEXT_PUBLIC_FORMS_API_BASE?.replace(/\/+$/, "") || "/api"
 
 function getFormEndpoint(scriptName: string) {
@@ -54,4 +63,6 @@ export async function submitJsonForm(scriptName: string, data: unknown) {
     if (!response.ok) {
         throw new Error(await getFormErrorMessage(response))
     }
+
+    trackFormLead(scriptName)
 }
