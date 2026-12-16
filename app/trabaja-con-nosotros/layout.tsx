@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo"
 export const metadata = pageMetadata({
   title: "Trabajá con nosotros",
   description:
-    "Sumate al equipo de Lerogo SRL en Montevideo: buscamos carpinteros, oficiales de obra y personal para taller e instalación.",
+    "Sumate al equipo de Lerogo SRL en Montevideo. Recibimos postulaciones para carpintería, obra, arquitectura y administración.",
   path: "/trabaja-con-nosotros",
 })
 

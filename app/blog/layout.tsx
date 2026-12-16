@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo"
 export const metadata = pageMetadata({
   title: "Blog",
   description:
-    "Guías y notas técnicas de Lerogo SRL sobre carpintería, muebles a medida y construcción en seco.",
+    "Guías, casos y notas propias del equipo de Lerogo SRL.",
   path: "/blog",
   noindex: true,
 })

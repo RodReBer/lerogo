@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo"
 export const metadata = pageMetadata({
   title: "Proyectos de carpintería y construcción",
   description:
-    "Galería de trabajos de Lerogo SRL en Montevideo: cocinas, placares, muebles a medida, locales comerciales, reformas y obras en Steel y Wood Framing.",
+    "Galería de trabajos realizados por Lerogo SRL en carpintería, muebles a medida y construcción en Montevideo.",
   path: "/proyectos",
 })
 

@@ -1,4 +1,3 @@
-import { serviceContentBySlug } from "@/data/service-content"
 import { services } from "@/data/services"
 import { BUSINESS, SERVICE_SEO, absoluteUrl } from "@/lib/seo"
 
@@ -18,8 +17,8 @@ export function GET() {
     `- Teléfono y WhatsApp: ${BUSINESS.telephone} (${BUSINESS.whatsapp})`,
     `- Email: ${BUSINESS.email}`,
     `- Instagram: ${BUSINESS.instagram}`,
+    "- Horario: lunes a viernes de 8:00 a 18:00, sábados de 9:00 a 13:00",
     `- En actividad desde: ${BUSINESS.foundingDate}`,
-    "- Zona de trabajo: Montevideo y alrededores (Uruguay)",
     "",
     "## Servicios",
     "",
@@ -27,14 +26,6 @@ export function GET() {
       const seo = SERVICE_SEO[service.slug]
       return `- [${seo?.title ?? service.title}](${absoluteUrl(`/servicios/${service.slug}`)}): ${seo?.description ?? service.description}`
     }),
-    "",
-    "## Preguntas frecuentes",
-    "",
-    ...services.flatMap(service =>
-      (serviceContentBySlug[service.slug]?.faq ?? []).map(
-        item => `- **${service.title}: ${item.question}** ${item.answer}`,
-      ),
-    ),
     "",
     "## Páginas",
     "",

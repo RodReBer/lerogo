@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 
-import { serviceContentBySlug } from "@/data/service-content"
 import { getServiceBySlug, services } from "@/data/services"
 
 // Datos del negocio en un solo lugar: los usan los metadatos, el JSON-LD, el sitemap y llms.txt.
@@ -13,7 +12,7 @@ export const BUSINESS = {
   name: SITE_NAME,
   legalName: "Lerogo SRL",
   description:
-    "Empresa de carpintería y construcción en Montevideo, Uruguay, desde 1994. Muebles y placares a medida, cortes de placas, laminado con cantos ABS, construcción en seco con Steel Framing y Wood Framing, reformas y locales comerciales.",
+    "Empresa de carpintería y construcción en Montevideo, Uruguay, desde 1994. Carpintería y muebles a medida, placares, cortes a medida, laminado con ABS, Steel Framing, Wood Framing y locales comerciales.",
   foundingDate: "1994",
   telephone: "+598 95 741 610",
   email: "administracion@lerogosrl.com",
@@ -29,51 +28,53 @@ export const BUSINESS = {
 }
 
 // Títulos y descripciones pensados para búsquedas locales ("<servicio> en Montevideo").
+// Títulos y descripciones para búsquedas locales ("<servicio> en Montevideo").
+// Todo sale de los textos que ya están en el sitio (data/services.ts y data/service-content.ts): no agregar datos sin confirmar.
 export const SERVICE_SEO: Record<string, { title: string; description: string }> = {
   carpinteria: {
     title: "Carpintería a medida en Montevideo",
     description:
-      "Carpintería a medida en Montevideo con más de 30 años de oficio: cocinas, baños, vestidores, mostradores y muebles fabricados en taller propio e instalados por nuestro equipo.",
+      "Carpintería a medida en Montevideo: cocinas, baños, vestidores, mostradores, bares y desayunadores. Maquinaria de primer nivel y más de tres décadas de trayectoria.",
   },
   construccion: {
-    title: "Construcción, reformas y ampliaciones en Montevideo",
+    title: "Construcción y ampliaciones en Montevideo",
     description:
-      "Construcción residencial y comercial en Montevideo: reformas, ampliaciones y terminaciones con coordinación entre taller y obra. Pedí presupuesto a Lerogo SRL.",
+      "Construcción residencial y comercial en Montevideo con Wood Framing y Steel Framing: remodelaciones y ampliaciones con obras más rápidas, limpias y eficientes.",
   },
   muebles: {
-    title: "Muebles a medida en Montevideo: cocina, baño y oficina",
+    title: "Muebles a medida en Montevideo",
     description:
-      "Diseño y fabricación de muebles a medida en Montevideo: muebles de cocina, baño, oficina y hogar hechos en taller propio con maquinaria de precisión.",
+      "Muebles a medida en Montevideo: cocinas, baños, vestidores, racks, escritorios y muebles comerciales, con asesoramiento de diseño y maquinaria de primer nivel.",
   },
   placares: {
     title: "Placares y vestidores a medida en Montevideo",
     description:
-      "Placares y vestidores a medida en Montevideo: diseño, fabricación e instalación con interiores organizados y la terminación que elijas.",
+      "Placares y vestidores a medida en Montevideo: puertas corredizas o batientes, interiores configurables, cajones y estanterías ajustables. Diseño, fabricación e instalación.",
   },
   "cortes-a-medida": {
-    title: "Cortes de placas a medida en Montevideo",
+    title: "Cortes a medida en Montevideo",
     description:
-      "Cortes a medida de placas de melamina, MDF y madera en Montevideo, con precisión de taller y asesoramiento técnico. Ideal para carpinteros y particulares.",
+      "Cortes a medida en Montevideo para muebles, revestimientos y estructuras, con maquinaria de alta precisión para optimizar materiales y reducir desperdicios.",
   },
   "laminado-abs": {
-    title: "Laminado y pegado de cantos ABS en Montevideo",
+    title: "Laminado con ABS en Montevideo",
     description:
-      "Servicio de laminado y pegado de cantos ABS en Montevideo para muebles más resistentes a la humedad y al uso diario, con variedad de colores y texturas.",
+      "Laminado con ABS sobre placas melamínicas en Montevideo: bordes prolijos y sellados, más resistencia al desgaste y la humedad, en variedad de colores y texturas.",
   },
   "wood-framing": {
-    title: "Wood Framing en Uruguay: viviendas y ampliaciones",
+    title: "Wood Framing en Montevideo: viviendas y ampliaciones",
     description:
-      "Construcción en Wood Framing en Montevideo y Uruguay: viviendas, cabañas y ampliaciones con estructura de madera tratada, buen aislamiento y obra rápida y limpia.",
+      "Construcción en Wood Framing: viviendas, cabañas, ampliaciones y locales con estructura de madera tratada, buen aislamiento térmico y acústico y obras más rápidas y limpias.",
   },
   "steel-framing": {
-    title: "Steel Framing en Montevideo: construcción en seco",
+    title: "Steel Framing en Montevideo",
     description:
-      "Construcción en seco con Steel Framing en Montevideo para viviendas, ampliaciones y locales: obra más rápida, buen aislamiento térmico y acústico.",
+      "Construcción con Steel Framing en Montevideo: perfiles de acero galvanizado para viviendas, casas de playa, oficinas y locales, con tiempos de obra más cortos.",
   },
   "locales-comerciales": {
-    title: "Armado de locales comerciales en Montevideo",
+    title: "Locales comerciales a medida en Montevideo",
     description:
-      "Diseño, construcción y equipamiento de locales comerciales en Montevideo: obra, mostradores, mobiliario a medida e instalaciones en una sola coordinación.",
+      "Diseño, construcción y remodelación de locales, tiendas y oficinas en Montevideo: mostradores, áreas de caja, muebles de exhibición y estaciones de trabajo a medida.",
   },
 }
 
@@ -149,11 +150,12 @@ export function organizationJsonLd() {
       email: BUSINESS.email,
       address: { "@type": "PostalAddress", ...BUSINESS.address },
       hasMap: BUSINESS.mapsUrl,
-      areaServed: [
-        { "@type": "City", name: "Montevideo" },
-        { "@type": "AdministrativeArea", name: "Canelones" },
-        { "@type": "Country", name: "Uruguay" },
+      // Horario publicado en /contacto
+      openingHoursSpecification: [
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "18:00" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "13:00" },
       ],
+      areaServed: { "@type": "City", name: "Montevideo" },
       sameAs: [BUSINESS.instagram],
       contactPoint: {
         "@type": "ContactPoint",
@@ -206,7 +208,6 @@ export function serviceJsonLd(slug: string) {
   const service = getServiceBySlug(slug)
   if (!service) return []
   const seo = SERVICE_SEO[slug]
-  const content = serviceContentBySlug[slug]
   const url = absoluteUrl(`/servicios/${slug}`)
 
   const data: object[] = [
@@ -229,17 +230,6 @@ export function serviceJsonLd(slug: string) {
     ]),
   ]
 
-  if (content?.faq?.length) {
-    data.push({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: content.faq.map(item => ({
-        "@type": "Question",
-        name: item.question,
-        acceptedAnswer: { "@type": "Answer", text: item.answer },
-      })),
-    })
-  }
-
+  // FAQPage queda afuera hasta que Lerogo confirme las respuestas (garantía, plazos, materiales).
   return data
 }

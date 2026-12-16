@@ -5,7 +5,7 @@ export const metadata = pageMetadata({
   title: "Lerogo SRL | Carpintería y construcción en Montevideo",
   absoluteTitle: true,
   description:
-    "Lerogo SRL: carpintería y construcción en Montevideo desde 1994. Muebles y placares a medida, cortes y laminado ABS, Steel Framing, Wood Framing y locales comerciales.",
+    "Lerogo SRL: carpintería y construcción en Montevideo desde 1994. Muebles y placares a medida, cortes, laminado con ABS, Steel Framing, Wood Framing y locales comerciales.",
   path: "/",
 })
 
