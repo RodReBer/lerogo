@@ -117,7 +117,18 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="container mx-auto flex flex-col gap-2 px-4 py-5 text-xs text-white/40 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Lerogo SRL. Todos los derechos reservados.</p>
-          <p>Hecho en Uruguay por Rodrigo Rey.</p>
+          <p>
+            Hecho en Uruguay por{" "}
+            <a
+              href="https://rodrigorey.info"
+              target="_blank"
+              rel="noopener"
+              className="underline-offset-2 transition hover:text-white hover:underline"
+            >
+              Rodrigo Rey
+            </a>
+            .
+          </p>
         </div>
       </div>
     </footer>
